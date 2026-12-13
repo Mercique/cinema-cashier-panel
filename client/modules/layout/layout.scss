@@ -1,0 +1,28 @@
+@use "components/themeToggle/themeToggle";
+@use "components/header/header";
+@use "components/serverStatus/serverStatus";
+@use "components/footer/footer";
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+:where(.site-header, .site-footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  --page-gutter: max(5%, (100% - 75rem) / 2);
+  background: var(--surface);
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 5%;
+}

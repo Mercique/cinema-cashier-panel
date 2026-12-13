@@ -1,0 +1,28 @@
+.site-footer {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem var(--page-gutter);
+  border-top: 0.0625rem solid var(--border);
+  color: var(--muted);
+  font-size: 0.8125rem;
+
+  &__info {
+    display: flex;
+    flex: 1 1 16rem;
+    min-width: 0;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+    gap: 0.25rem;
+    text-wrap: balance;
+
+    &:first-child {
+      flex: 1.4 1 20rem;
+    }
+
+    strong {
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+  }
+}

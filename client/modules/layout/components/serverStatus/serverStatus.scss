@@ -1,0 +1,14 @@
+.server-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--muted);
+
+  &[data-state="online"] {
+    color: var(--success);
+  }
+
+  &[data-state="offline"] {
+    color: var(--error);
+  }
+}
