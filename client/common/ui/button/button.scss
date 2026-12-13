@@ -1,0 +1,70 @@
+.button {
+  --accent: var(--primary);
+  --fill: var(--accent);
+  --label: var(--on-primary);
+  --outline: transparent;
+  --hover-fill: color-mix(in srgb, var(--fill), var(--text) 12%);
+  --active-fill: color-mix(in srgb, var(--fill), var(--text) 24%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.625rem;
+  padding: 0 1rem;
+  border: 0.0625rem solid var(--outline);
+  border-radius: 0.75rem;
+  background-color: var(--fill);
+  color: var(--label);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  @each $name, $token in (positive: success, negative: error, warning: warning) {
+    &--#{$name} {
+      --accent: var(--#{$token});
+      --label: var(--on-action);
+    }
+  }
+
+  &--neutral {
+    --fill: var(--surface);
+    --label: var(--text);
+    --outline: var(--border);
+    --hover-fill: var(--hover);
+    --active-fill: color-mix(in srgb, var(--surface), var(--accent) 22%);
+  }
+
+  &--ghost {
+    --fill: transparent;
+    --label: var(--text);
+    --hover-fill: transparent;
+    --active-fill: var(--hover);
+  }
+
+  &:enabled:hover {
+    background-color: var(--hover-fill);
+  }
+
+  &--neutral:enabled:is(:hover, :active) {
+    border-color: var(--accent);
+  }
+
+  &--ghost:enabled:is(:hover, :active) {
+    color: var(--accent);
+  }
+
+  &:enabled:active {
+    background-color: var(--active-fill);
+  }
+
+  &:focus-visible {
+    outline: 0.1875rem solid var(--accent);
+    outline-offset: 0.1875rem;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}

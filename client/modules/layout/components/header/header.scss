@@ -1,0 +1,24 @@
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--surface);
+  padding: clamp(0.875rem, 3vw, 1.25rem) var(--page-gutter);
+  border-bottom: 0.0625rem solid var(--border);
+
+  &__brand {
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    font-size: clamp(1.125rem, 4vw, 1.375rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+
+  &__logo {
+    width: clamp(1.75rem, 6vw, 2.25rem);
+    height: auto;
+  }
+}

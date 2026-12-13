@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap");
+
+$font-main: "JetBrains Mono", monospace;
+$font-size: 1rem;
+$font-weight: 400;
+
+body {
+  font-family: $font-main;
+  font-size: $font-size;
+  font-weight: $font-weight;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
