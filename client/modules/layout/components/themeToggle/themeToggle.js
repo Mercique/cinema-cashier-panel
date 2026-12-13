@@ -1,22 +1,25 @@
-import { BUTTON_COLOR, THEME_KEY } from "../../../../common/constants/app.constants.js";
+import { BUTTON_COLOR, THEME, THEME_KEY } from "../../../../common/constants/app.constants.js";
 import { createButton } from "../../../../common/ui/button/button.js";
 import { getInitialTheme, otherTheme } from "../../utils/theme.js";
 import { THEME_LABEL } from "./themeToggle.constants.js";
 
+function applyTheme(theme) {
+  document.body.classList.toggle("app--dark", theme === THEME.DARK);
+}
+
 export function createThemeToggle() {
-  const root = document.documentElement;
-  root.dataset.theme = getInitialTheme();
+  let theme = getInitialTheme();
+  applyTheme(theme);
 
   return createButton({
-    text: THEME_LABEL[otherTheme(root.dataset.theme)],
+    text: THEME_LABEL[otherTheme(theme)],
     color: BUTTON_COLOR.NEUTRAL,
     className: "theme-toggle",
     onClick(event) {
-      const next = otherTheme(root.dataset.theme);
-      root.dataset.theme = next;
-      event.currentTarget.textContent = THEME_LABEL[otherTheme(next)];
-
-      localStorage.setItem(THEME_KEY, next);
+      theme = otherTheme(theme);
+      applyTheme(theme);
+      event.currentTarget.textContent = THEME_LABEL[otherTheme(theme)];
+      localStorage.setItem(THEME_KEY, theme);
     },
   });
 }

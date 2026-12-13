@@ -4,11 +4,11 @@
   gap: 0.625rem;
   color: var(--muted);
 
-  &[data-state="online"] {
+  &--online {
     color: var(--success);
   }
 
-  &[data-state="offline"] {
+  &--offline {
     color: var(--error);
   }
 }

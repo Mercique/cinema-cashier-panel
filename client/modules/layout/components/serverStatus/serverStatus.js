@@ -8,16 +8,17 @@ export function createServerStatus() {
   status.setAttribute("role", "status");
 
   const label = document.createElement("span");
+  label.className = "server-status__label";
   label.textContent = SERVER_MESSAGE.CHECKING;
   status.append(createIndicator(), label);
 
   checkHealth()
     .then(() => {
-      status.dataset.state = SERVER_STATE.ONLINE;
+      status.classList.add(`server-status--${SERVER_STATE.ONLINE}`);
       label.textContent = SERVER_MESSAGE.ONLINE;
     })
     .catch((error) => {
-      status.dataset.state = SERVER_STATE.OFFLINE;
+      status.classList.add(`server-status--${SERVER_STATE.OFFLINE}`);
       label.textContent = SERVER_MESSAGE.OFFLINE;
       console.warn(label.textContent, error.message);
     });

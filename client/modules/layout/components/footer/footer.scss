@@ -1,7 +1,11 @@
 .site-footer {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1.5rem;
   padding: 1.5rem var(--page-gutter);
+  background: var(--surface);
   border-top: 0.0625rem solid var(--border);
   color: var(--muted);
   font-size: 0.8125rem;
@@ -15,14 +19,14 @@
     gap: 0.25rem;
     text-wrap: balance;
 
-    &:first-child {
+    &--project {
       flex: 1.4 1 20rem;
     }
+  }
 
-    strong {
-      color: var(--text);
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
+  &__title {
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 }

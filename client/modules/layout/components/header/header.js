@@ -9,6 +9,7 @@ export function createHeader() {
 
   const logo = document.createElement("img");
   logo.src = new URL("../../../../assets/logo.svg", import.meta.url).href;
+  logo.className = "site-header__logo";
   logo.alt = "";
   logo.width = 36;
   logo.height = 36;
@@ -17,7 +18,7 @@ export function createHeader() {
     icon: logo,
     text: APP_NAME,
     color: BUTTON_COLOR.GHOST,
-    className: "brand",
+    className: "site-header__brand",
     onClick: () => window.location.assign(HOME_URL),
   });
   brand.title = HOME_LABEL;

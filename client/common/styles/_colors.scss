@@ -1,4 +1,4 @@
-:root {
+.app {
   color-scheme: light;
   --background: #f7f7fc;
   --surface: #ffffff;
@@ -14,7 +14,7 @@
   --error: #b83348;
 }
 
-:root[data-theme="dark"] {
+.app--dark {
   color-scheme: dark;
   --background: #11121d;
   --surface: #191a29;

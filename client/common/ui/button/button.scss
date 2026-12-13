@@ -21,13 +21,13 @@
   cursor: pointer;
 
   @each $name, $token in (positive: success, negative: error, warning: warning) {
-    &[data-color="#{$name}"] {
+    &--#{$name} {
       --accent: var(--#{$token});
       --label: var(--on-action);
     }
   }
 
-  &[data-color="neutral"] {
+  &--neutral {
     --fill: var(--surface);
     --label: var(--text);
     --outline: var(--border);
@@ -35,7 +35,7 @@
     --active-fill: color-mix(in srgb, var(--surface), var(--accent) 22%);
   }
 
-  &[data-color="ghost"] {
+  &--ghost {
     --fill: transparent;
     --label: var(--text);
     --hover-fill: transparent;
@@ -46,11 +46,11 @@
     background-color: var(--hover-fill);
   }
 
-  &[data-color="neutral"]:enabled:is(:hover, :active) {
+  &--neutral:enabled:is(:hover, :active) {
     border-color: var(--accent);
   }
 
-  &[data-color="ghost"]:enabled:is(:hover, :active) {
+  &--ghost:enabled:is(:hover, :active) {
     color: var(--accent);
   }
 

@@ -14,8 +14,8 @@ export function createButton({
   const button = document.createElement("button");
   button.type = type;
   button.disabled = disabled;
-  button.className = `button ${className}`.trim();
-  button.dataset.color = Object.values(BUTTON_COLOR).includes(color) ? color : BUTTON_COLOR.PRIMARY;
+  const palette = Object.values(BUTTON_COLOR).includes(color) ? color : BUTTON_COLOR.PRIMARY;
+  button.className = `button button--${palette} ${className}`.trim();
   button.textContent = text;
 
   if (icon) {
