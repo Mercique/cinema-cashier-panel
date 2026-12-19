@@ -12,6 +12,7 @@ export const FILES = {
   "/js/constants.js": "text/javascript",
   "/components/header/header.js": "text/javascript",
   "/components/main/main.js": "text/javascript",
+  "/components/notFound/notFound.js": "text/javascript",
   "/components/footer/footer.js": "text/javascript",
   "/components/serverStatus/serverStatus.js": "text/javascript",
   "/components/loginModal/loginModal.js": "text/javascript",
