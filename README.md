@@ -25,7 +25,10 @@ npm run dev
 - `client/index.html` — подключает стили и основной скрипт страницы.
 - `client/components/header/` — шапка с логотипом, переключателем темы и кнопкой входа.
 - `client/components/loginModal/` — окно входа в личный кабинет. Проверка логина и пароля пока не подключена.
-- `client/components/main/` — основная часть страницы для расписания.
+- `client/components/main/` — основная часть страницы с афишей.
+- `client/modules/movies/` — сетка фильмов, карточки, стили, запрос к API и локальные постеры с Кинопоиска.
+  По клику на постер открывается страница фильма по адресу `/films/:id`, например `/films/1`.
+- `server/api/movies.js` — тестовые данные для `GET /api/movies`.
 - `client/components/footer/` — подвал с информацией о проекте и авторе.
 - `client/components/serverStatus/` — индикатор в подвале. При загрузке страницы он запрашивает `/api/health` и показывает результат.
 - `client/styles/_colors.scss` — цвета светлой и тёмной тем.

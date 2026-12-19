@@ -2,10 +2,12 @@ import { fork } from "node:child_process";
 import { readdirSync, watchFile, writeFileSync } from "node:fs";
 import { compile } from "sass";
 
-// Проверяем время изменения файлов. Это работает и в WSL на диске Windows.
+// Проверяю время изменения файлов, чтобы отслеживать правки и в WSL на диске Windows
 function watch(file, onChange) {
   watchFile(file, { interval: 400 }, (current, previous) => {
-    if (current.mtimeMs !== previous.mtimeMs) onChange();
+    if (current.mtimeMs !== previous.mtimeMs) {
+      onChange();
+    }
   });
 }
 
@@ -24,12 +26,18 @@ function buildStyles() {
 buildStyles();
 let server = fork("index.js", ["--dev"]);
 
-// Сначала собираем SCSS, затем сообщаем серверу об изменении страницы.
+// Сначала собираю стили, чтобы страница обновилась уже с новым CSS
 for (const name of readdirSync("../client", { recursive: true })) {
-  if (!/\.(html|js|scss|svg|css)$/.test(name) || name === "style.css") continue;
+  if (!/\.(html|js|scss|svg|css)$/.test(name) || name === "style.css") {
+    continue;
+  }
   watch("../client/" + name, () => {
-    if (name.endsWith(".scss") && !buildStyles()) return;
-    if (server.connected) server.send("reload");
+    if (name.endsWith(".scss") && !buildStyles()) {
+      return;
+    }
+    if (server.connected) {
+      server.send("reload");
+    }
   });
 }
 
@@ -44,7 +52,7 @@ function restartServer() {
   }
 }
 
-for (const file of ["index.js", "constants/index.js", "api/health.js", ".env"]) {
+for (const file of ["index.js", "constants/index.js", "api/health.js", "api/movies.js", ".env"]) {
   watch(file, restartServer);
 }
 

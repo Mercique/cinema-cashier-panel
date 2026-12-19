@@ -1,7 +1,9 @@
+import { movies } from "../../modules/movies/index.js";
+
 export function main() {
   return `
     <main>
-      <!-- Здесь будет расписание сеансов. -->
+      ${movies()}
     </main>
   `;
 }

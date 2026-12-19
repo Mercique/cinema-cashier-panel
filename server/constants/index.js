@@ -1,10 +1,13 @@
+import { movies } from "../api/movies.js";
+
 export const DEFAULT_PORT = 3000;
 export const MAX_PORT = 65535;
 export const API_PATH = "/api";
 export const HEALTH_PATH = "/api/health";
+export const MOVIES_PATH = "/api/movies";
 export const HOME_PAGE = "/index.html";
 
-// Браузеру доступны только файлы из этого списка.
+// Отдаю браузеру только файлы из этого списка
 export const FILES = {
   [HOME_PAGE]: "text/html",
   "/style.css": "text/css",
@@ -12,6 +15,12 @@ export const FILES = {
   "/js/constants.js": "text/javascript",
   "/components/header/header.js": "text/javascript",
   "/components/main/main.js": "text/javascript",
+  "/modules/movies/index.js": "text/javascript",
+  "/modules/movies/constants/index.js": "text/javascript",
+  "/modules/movies/components/movieCard.js": "text/javascript",
+  "/modules/movies/components/moviePage.js": "text/javascript",
+  "/modules/movies/utils/getMovies.js": "text/javascript",
+  ...Object.fromEntries(movies.map(({ poster }) => [poster, "image/jpeg"])),
   "/components/notFound/notFound.js": "text/javascript",
   "/components/footer/footer.js": "text/javascript",
   "/components/serverStatus/serverStatus.js": "text/javascript",
