@@ -50,7 +50,7 @@
   }
 
   @media (hover: hover) {
-    &:not(:hover):not(:focus-visible) img + .movie-caption {
+    &:not(:hover):not(:focus-visible) img:not(.poster-placeholder) + .movie-caption {
       transform: translateY(100%);
     }
   }

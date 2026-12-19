@@ -2,6 +2,7 @@ import { PAGE } from "../../../js/constants.js";
 import { notFound } from "../../../components/notFound/notFound.js";
 import { MOVIES } from "../constants/index.js";
 import { getMovies } from "../utils/getMovies.js";
+import { setPoster } from "../utils/setPoster.js";
 
 export async function loadMoviePage(id) {
   const main = document.querySelector("main");
@@ -27,7 +28,7 @@ export async function loadMoviePage(id) {
         <a class="primary-button" href="/">${PAGE.home}</a>
       </div>
     `;
-    main.querySelector("img").src = movie.poster;
+    setPoster(main.querySelector("img"), movie.poster);
     main.querySelector("h1").textContent = movie.title;
     main.querySelector(".movie-meta").textContent = `${movie.format} · ${movie.genre}`;
     main.querySelector(".movie-description").textContent = movie.description;

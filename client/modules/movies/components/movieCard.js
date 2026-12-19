@@ -1,3 +1,5 @@
+import { setPoster } from "../utils/setPoster.js";
+
 export function movieCard({ id, title, poster, format, genre }) {
   const card = document.createElement("a");
   card.className = "movie-card";
@@ -10,9 +12,7 @@ export function movieCard({ id, title, poster, format, genre }) {
     </div>
   `;
 
-  const image = card.querySelector("img");
-  image.onerror = () => image.remove();
-  image.src = poster;
+  setPoster(card.querySelector("img"), poster);
   card.querySelector("h2").textContent = title;
   card.querySelector("strong").textContent = format;
   card.querySelector("span").textContent = genre;
