@@ -44,7 +44,7 @@ function restartServer() {
   }
 }
 
-for (const file of ["index.js", "constants/index.js", ".env"]) {
+for (const file of ["index.js", "constants/index.js", "api/health.js", ".env"]) {
   watch(file, restartServer);
 }
 

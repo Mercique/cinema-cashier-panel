@@ -2,8 +2,9 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { getHealth } from "./api/health.js";
 import {
-  DEFAULT_PORT, MAX_PORT, API_PATH, HEALTH_PATH, HOME_PAGE, FILES, HEALTH_RESPONSE, ERRORS,
+  DEFAULT_PORT, MAX_PORT, API_PATH, HOME_PAGE, FILES, ERRORS,
 } from "./constants/index.js";
 
 const envFile = path.join(import.meta.dirname, ".env");
@@ -39,9 +40,9 @@ const server = createServer(async (req, res) => {
   }
 
   if (url === API_PATH || url.startsWith(API_PATH + "/")) {
-    const route = url.endsWith("/") ? url.slice(0, -1) : url;
-    if (canRead && (route === API_PATH || route === HEALTH_PATH)) {
-      return sendJson(res, 200, HEALTH_RESPONSE);
+    const health = getHealth(url);
+    if (canRead && health) {
+      return sendJson(res, 200, health);
     }
 
     return sendJson(res, 404, { success: false, message: ERRORS.route });

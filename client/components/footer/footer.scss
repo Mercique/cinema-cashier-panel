@@ -1,6 +1,6 @@
 @use "../../styles/constants" as *;
 
-/* Подвал и состояние сервера */
+/* Подвал */
 footer {
   gap: 1.5rem;
   padding: 1.5rem $page-padding;
@@ -26,30 +26,4 @@ footer strong {
   color: var(--text);
   font-size: $small-font;
   font-weight: 600;
-}
-
-#server-status {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-}
-
-#server-status::before {
-  content: "";
-  flex: none;
-  width: $dot-size;
-  height: $dot-size;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 0 0.25rem var(--status-shadow);
-}
-
-.online {
-  --status-shadow: var(--success-shadow);
-  color: var(--success);
-}
-
-.offline {
-  --status-shadow: var(--error-shadow);
-  color: var(--error);
 }
