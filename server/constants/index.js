@@ -11,12 +11,16 @@ export const FILES = {
   "/js/index.js": "text/javascript",
   "/js/constants.js": "text/javascript",
   "/components/header/header.js": "text/javascript",
+  "/modules/account/index.js": "text/javascript",
+  "/modules/account/components/accountPage.js": "text/javascript",
+  "/modules/account/components/loginModal.js": "text/javascript",
+  "/modules/account/components/accountIcon.js": "text/javascript",
+  "/modules/account/tools/session.js": "text/javascript",
+  "/modules/account/utils/dialog.js": "text/javascript",
   "/components/main/main.js": "text/javascript",
   "/components/notFound/notFound.js": "text/javascript",
   "/components/footer/footer.js": "text/javascript",
   "/components/serverStatus/serverStatus.js": "text/javascript",
-  "/components/loginModal/loginModal.js": "text/javascript",
-  "/components/loginModal/accountIcon.js": "text/javascript",
   "/assets/logo.svg": "image/svg+xml",
 };
 

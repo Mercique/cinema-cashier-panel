@@ -4,4 +4,5 @@
 @use "../components/notFound/notFound";
 @use "../components/footer/footer";
 @use "../components/serverStatus/serverStatus";
-@use "../components/loginModal/loginModal";
+@use "../modules/account/styles/modals";
+@use "../modules/account/styles/account";

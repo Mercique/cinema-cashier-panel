@@ -1,12 +1,11 @@
-@use "../../styles/constants" as *;
-@use "../../styles/colors";
+@use "../../../styles/constants" as *;
+@use "../../../styles/colors";
 
-/* Окно входа */
-html:has(#login-modal[open]) {
+html:has(.modal[open]) {
   overflow: hidden;
 }
 
-#login-modal {
+.modal {
   margin: auto;
   width: 25rem;
   max-width: calc(100% - 2rem);
@@ -51,14 +50,14 @@ html:has(#login-modal[open]) {
   }
 }
 
-.login-heading {
+.modal-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
 }
 
-#login-title {
+.modal-heading h2 {
   display: flex;
   align-items: center;
   gap: 0.5rem;

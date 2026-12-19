@@ -1,5 +1,5 @@
 import { PAGE, LOGIN, THEME } from "../../js/constants.js";
-import { accountIcon } from "../loginModal/accountIcon.js";
+import { accountIcon } from "../../modules/account/index.js";
 
 export function header() {
   return `
@@ -9,8 +9,20 @@ export function header() {
         <span id="app-name">${PAGE.name}</span>
       </a>
       <div class="header-actions">
+        <span id="user-role" hidden></span>
         <button id="login-button" class="primary-button" type="button" aria-haspopup="dialog">
           ${accountIcon} ${LOGIN.button}
+        </button>
+        <a id="account-button" class="primary-button" href="/account" hidden
+           title="${LOGIN.title}" aria-label="${LOGIN.title}">
+          ${accountIcon}
+        </a>
+        <button id="logout-button" class="primary-button" type="button" hidden
+                title="${LOGIN.logout}" aria-label="${LOGIN.logout}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5"/>
+          </svg>
         </button>
         <button id="theme-button" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"

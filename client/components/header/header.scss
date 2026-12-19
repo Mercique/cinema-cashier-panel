@@ -36,7 +36,31 @@ header {
 
 .header-actions {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.header-actions [hidden] {
+  display: none;
+}
+
+#user-role:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  height: $button-height;
+  padding: 0 0.875rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-size: $small-font;
+  font-weight: 600;
+}
+
+#account-button,
+#logout-button {
+  width: $button-height;
+  padding: 0;
 }
 
 #theme-button {
