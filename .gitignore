@@ -39,6 +39,6 @@ temp/
 Thumbs.db
 Desktop.ini
 
-# Generated from client/index.scss
-/client/index.css
-/client/index.css.map
+# Sass
+/client/style.css
+/client/style.css.map

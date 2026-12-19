@@ -1,0 +1,89 @@
+@use "../../styles/constants" as *;
+
+/* Шапка и переключатель темы */
+header {
+  gap: 1rem;
+  padding: 1.25rem $page-padding;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: $button-height;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.08rem;
+  border-radius: 0.25rem;
+
+  img {
+    width: 2.25rem;
+    height: auto;
+  }
+
+  &:hover {
+    color: var(--primary);
+  }
+
+  &:active {
+    background: var(--hover);
+  }
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+#theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $button-height;
+  height: $button-height;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+
+  svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  &:hover {
+    background: var(--hover);
+    border-color: var(--primary);
+  }
+
+  &:active {
+    background: var(--active);
+  }
+}
+
+#theme-button .sun,
+body.dark #theme-button .moon {
+  display: none;
+}
+
+body.dark #theme-button .sun {
+  display: block;
+}
+
+@media (max-width: $mobile-width) {
+  header, .header-actions {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    font-size: 1.125rem;
+
+    img {
+      width: 1.75rem;
+    }
+  }
+}
