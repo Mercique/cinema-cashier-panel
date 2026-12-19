@@ -1,0 +1,76 @@
+@use "../../styles/constants" as *;
+@use "../../styles/colors";
+
+/* Окно входа */
+html:has(#login-modal[open]) {
+  overflow: hidden;
+}
+
+#login-modal {
+  margin: auto;
+  width: 25rem;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+
+  &::backdrop {
+    background: colors.$backdrop;
+  }
+
+  form, label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: $small-font;
+  }
+
+  form {
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  input {
+    width: 100%;
+    height: $button-height;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  p {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+}
+
+.login-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.close-button {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+}

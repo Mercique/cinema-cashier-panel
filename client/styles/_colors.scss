@@ -1,3 +1,5 @@
+$backdrop: rgba(10, 9, 25, 0.62);
+
 /* Светлая и тёмная темы */
 body {
   color-scheme: light;
@@ -7,6 +9,7 @@ body {
   --muted: #65647b;
   --border: #dfdfed;
   --primary: #6040d5;
+  --on-primary: #ffffff;
   --hover: #f0ecff;
   --active: #dcd5f6;
   --status-shadow: rgba(101, 100, 123, 0.14);
@@ -24,6 +27,7 @@ body.dark {
   --muted: #b4b3cc;
   --border: #34354c;
   --primary: #b8a5ff;
+  --on-primary: #191a29;
   --hover: #30294b;
   --active: #3c3958;
   --status-shadow: rgba(180, 179, 204, 0.14);

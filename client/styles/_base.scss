@@ -1,0 +1,60 @@
+@use "constants" as *;
+@use "colors";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: $font;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+}
+
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: var(--surface);
+}
+
+.primary-button {
+  min-height: $button-height;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-size: $small-font;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:enabled:hover {
+    opacity: 0.88;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+}
+
+@media (max-width: $mobile-width) {
+  .primary-button {
+    padding: 0 0.75rem;
+  }
+}

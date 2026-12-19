@@ -7,6 +7,15 @@ export const PAGE = {
   group: "РК6-72Б",
 };
 
+export const LOGIN = {
+  button: "Войти",
+  title: "Личный кабинет",
+  username: "Логин",
+  password: "Пароль",
+  close: "Закрыть окно входа",
+  notice: "Вход пока недоступен. Данные не отправляются.",
+};
+
 export const THEME = {
   key: "theme",
   light: "light",

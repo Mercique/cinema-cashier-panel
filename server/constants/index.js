@@ -10,9 +10,10 @@ export const FILES = {
   "/style.css": "text/css",
   "/js/index.js": "text/javascript",
   "/js/constants.js": "text/javascript",
-  "/components/header.js": "text/javascript",
-  "/components/main.js": "text/javascript",
-  "/components/footer.js": "text/javascript",
+  "/components/header/header.js": "text/javascript",
+  "/components/main/main.js": "text/javascript",
+  "/components/footer/footer.js": "text/javascript",
+  "/components/loginModal/loginModal.js": "text/javascript",
   "/assets/logo.svg": "image/svg+xml",
 };
 
