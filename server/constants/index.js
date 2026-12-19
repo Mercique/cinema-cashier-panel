@@ -16,6 +16,7 @@ export const FILES = {
   "/components/footer/footer.js": "text/javascript",
   "/components/serverStatus/serverStatus.js": "text/javascript",
   "/components/loginModal/loginModal.js": "text/javascript",
+  "/components/loginModal/accountIcon.js": "text/javascript",
   "/assets/logo.svg": "image/svg+xml",
 };
 

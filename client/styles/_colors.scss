@@ -1,18 +1,20 @@
-$backdrop: rgba(10, 9, 25, 0.62);
+$backdrop: rgba(3, 4, 6, 0.75);
 
-/* Светлая и тёмная темы */
 body {
   color-scheme: light;
-  --background: #f7f7fc;
-  --surface: #ffffff;
-  --text: #201e36;
-  --muted: #65647b;
-  --border: #dfdfed;
-  --primary: #6040d5;
+  --primary: #bd257f;
+  --primary-hover: #cd298a;
+  --primary-active: #a11d6b;
   --on-primary: #ffffff;
-  --hover: #f0ecff;
-  --active: #dcd5f6;
-  --status-shadow: rgba(101, 100, 123, 0.14);
+  --accent: var(--primary);
+  --background: #faf8fa;
+  --surface: #ffffff;
+  --text: #201b20;
+  --muted: #69616a;
+  --border: #ded8df;
+  --hover: #fcebf5;
+  --active: #f6d5e9;
+  --status-shadow: rgba(105, 97, 106, 0.14);
   --success-shadow: rgba(20, 128, 100, 0.14);
   --error-shadow: rgba(184, 51, 72, 0.14);
   --success: #148064;
@@ -21,16 +23,15 @@ body {
 
 body.dark {
   color-scheme: dark;
-  --background: #11121d;
-  --surface: #191a29;
-  --text: #f4f3ff;
-  --muted: #b4b3cc;
-  --border: #34354c;
-  --primary: #b8a5ff;
-  --on-primary: #191a29;
-  --hover: #30294b;
-  --active: #3c3958;
-  --status-shadow: rgba(180, 179, 204, 0.14);
+  --background: #090a0c;
+  --surface: #141519;
+  --text: #f8f6f8;
+  --muted: #b5b2bb;
+  --border: #33343b;
+  --accent: #ff83c9;
+  --hover: #321d2b;
+  --active: #482039;
+  --status-shadow: rgba(181, 178, 187, 0.14);
   --success-shadow: rgba(80, 214, 174, 0.14);
   --error-shadow: rgba(255, 148, 160, 0.14);
   --success: #50d6ae;

@@ -12,7 +12,7 @@ html:has(#login-modal[open]) {
   max-width: calc(100% - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: 1.25rem;
   background: var(--surface);
   color: var(--text);
@@ -58,6 +58,17 @@ html:has(#login-modal[open]) {
   gap: 0.5rem;
 }
 
+#login-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  svg {
+    flex: none;
+    color: var(--accent);
+  }
+}
+
 .close-button {
   flex: none;
   width: 2rem;
@@ -68,6 +79,7 @@ html:has(#login-modal[open]) {
   color: var(--muted);
   font-size: 1.5rem;
   cursor: pointer;
+  transition: background-color $transition, color $transition;
 
   &:hover {
     background: var(--hover);

@@ -24,6 +24,7 @@ footer div {
 
 footer strong {
   color: var(--text);
+  transition: color $transition;
   font-size: $small-font;
   font-weight: 600;
 }

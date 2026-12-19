@@ -21,7 +21,6 @@ export const THEME = {
   key: "theme",
   light: "light",
   dark: "dark",
-  systemDark: "(prefers-color-scheme: dark)",
   lightLabel: "Светлая тема",
   darkLabel: "Тёмная тема",
 };

@@ -1,11 +1,12 @@
 import { LOGIN } from "../../js/constants.js";
+import { accountIcon } from "./accountIcon.js";
 
 export function loginModal() {
   return `
     <dialog id="login-modal" aria-labelledby="login-title">
       <form method="dialog">
         <div class="login-heading">
-          <h2 id="login-title">${LOGIN.title}</h2>
+          <h2 id="login-title">${accountIcon} ${LOGIN.title}</h2>
           <button type="button" class="close-button" aria-label="${LOGIN.close}">×</button>
         </div>
         <label>

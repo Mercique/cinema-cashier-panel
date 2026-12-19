@@ -1,3 +1,5 @@
+@use "../../styles/constants" as *;
+
 .not-found {
   display: flex;
   flex-direction: column;
@@ -12,19 +14,10 @@
     span {
       display: block;
       margin-bottom: 0.75rem;
-      color: var(--primary);
+      color: var(--accent);
+      transition: color $transition;
       font-size: clamp(5rem, 16vw, 9rem);
       line-height: 1;
-    }
-  }
-
-  .primary-button {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-
-    &:hover {
-      opacity: 0.88;
     }
   }
 }

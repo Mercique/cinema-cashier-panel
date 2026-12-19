@@ -1,4 +1,5 @@
 import { PAGE, LOGIN, THEME } from "../../js/constants.js";
+import { accountIcon } from "../loginModal/accountIcon.js";
 
 export function header() {
   return `
@@ -8,6 +9,9 @@ export function header() {
         <span id="app-name">${PAGE.name}</span>
       </a>
       <div class="header-actions">
+        <button id="login-button" class="primary-button" type="button" aria-haspopup="dialog">
+          ${accountIcon} ${LOGIN.button}
+        </button>
         <button id="theme-button" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -19,22 +23,14 @@ export function header() {
             </g>
           </svg>
         </button>
-        <button id="login-button" class="primary-button" type="button" aria-haspopup="dialog">
-          ${LOGIN.button}
-        </button>
       </div>
     </header>
   `;
 }
 
 export function setupTheme() {
-  // При первом посещении берём тему из настроек системы.
   const themeButton = document.getElementById("theme-button");
-  let theme = localStorage.getItem(THEME.key);
-
-  if (theme !== THEME.light && theme !== THEME.dark) {
-    theme = window.matchMedia(THEME.systemDark).matches ? THEME.dark : THEME.light;
-  }
+  let theme = localStorage.getItem(THEME.key) === THEME.light ? THEME.light : THEME.dark;
 
   function applyTheme() {
     const isDark = theme === THEME.dark;
