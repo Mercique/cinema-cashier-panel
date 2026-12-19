@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import {
   DEFAULT_PORT, MAX_PORT, API_PATH, HEALTH_PATH, HOME_PAGE, FILES, HEALTH_RESPONSE, ERRORS,
-} from "./constants.js";
+} from "./constants/index.js";
 
 const envFile = path.join(import.meta.dirname, ".env");
 if (existsSync(envFile)) {
@@ -20,6 +20,8 @@ function sendJson(res, status, data) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
   res.end(JSON.stringify(data));
 }
+
+const clientDir = path.join(import.meta.dirname, "../client");
 
 const development = process.argv.includes("--dev");
 let version = Date.now();
@@ -52,7 +54,7 @@ const server = createServer(async (req, res) => {
   }
 
   try {
-    let content = await readFile(path.join(import.meta.dirname, "../client", file));
+    let content = await readFile(path.join(clientDir, file));
     if (development && file === HOME_PAGE) {
       const reload = `<script>
         setInterval(async () => {

@@ -16,9 +16,9 @@
     "node": "24.x"
   },
   "scripts": {
-    "build:css": "node node_modules/sass/sass.js --no-source-map ../client/scss/style.scss ../client/style.css",
+    "build:css": "node node_modules/sass/sass.js --no-source-map ../client/styles/style.scss ../client/style.css",
     "watch:css": "npm run build:css -- --watch --poll",
     "start": "npm run build:css && node index.js",
-    "dev": "node dev.js"
+    "dev": "node dev/index.js"
   }
 }

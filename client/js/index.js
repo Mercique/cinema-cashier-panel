@@ -1,13 +1,10 @@
 import { PAGE, THEME, SERVER } from "./constants.js";
+import { header } from "../components/header.js";
+import { main } from "../components/main.js";
+import { footer } from "../components/footer.js";
 
-// Заполняем шапку и подвал страницы.
 document.title = PAGE.name;
-document.querySelector(".brand").title = PAGE.home;
-document.getElementById("app-name").textContent = PAGE.name;
-document.getElementById("copyright").textContent = `© ${new Date().getFullYear()} ${PAGE.name}`;
-document.getElementById("course").textContent = `Проект по курсу «${PAGE.course}»`;
-document.getElementById("author").textContent = PAGE.author;
-document.getElementById("group").textContent = `Студент группы ${PAGE.group}`;
+document.body.insertAdjacentHTML("afterbegin", header() + main() + footer());
 
 // При первом посещении берём тему из настроек системы.
 const themeButton = document.getElementById("theme-button");
@@ -33,7 +30,6 @@ themeButton.addEventListener("click", () => {
 
 async function checkServer() {
   const status = document.getElementById("server-status");
-  status.textContent = SERVER.checking;
 
   try {
     const response = await fetch(SERVER.url, { cache: "no-store" });

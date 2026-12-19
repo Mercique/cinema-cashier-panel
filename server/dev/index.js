@@ -11,7 +11,7 @@ function watch(file, onChange) {
 
 function buildStyles() {
   try {
-    const result = compile("../client/scss/style.scss");
+    const result = compile("../client/styles/style.scss");
     writeFileSync("../client/style.css", result.css);
     console.log("Стили собраны");
     return true;
@@ -44,7 +44,7 @@ function restartServer() {
   }
 }
 
-for (const file of ["index.js", "constants.js", ".env"]) {
+for (const file of ["index.js", "constants/index.js", ".env"]) {
   watch(file, restartServer);
 }
 
