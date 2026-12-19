@@ -1,14 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title></title>
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
-  <link rel="stylesheet" href="./index.css">
-  <script type="module" src="./index.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/index.js"></script>
 </head>
-<body class="app">
-  <div id="app"></div>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <img src="/assets/logo.svg" alt="">
+      <span id="app-name"></span>
+    </a>
+    <button id="theme-button" type="button"></button>
+  </header>
+
+  <main>
+    <!-- Здесь будет расписание сеансов. -->
+  </main>
+
+  <footer>
+    <div class="project">
+      <strong id="copyright"></strong>
+      <span id="course"></span>
+    </div>
+    <div>
+      <strong id="author"></strong>
+      <span id="group"></span>
+    </div>
+    <p id="server-status" role="status"></p>
+  </footer>
 </body>
 </html>

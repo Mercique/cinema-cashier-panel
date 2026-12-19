@@ -4,29 +4,21 @@
   "description": "",
   "type": "module",
   "main": "./index.js",
-  "scripts": {
-    "build:css": "sass --no-source-map ../client/index.scss ../client/index.css",
-    "prestart": "npm run build:css",
-    "start": "node index.js",
-    "predev": "npm run build:css",
-    "dev": "concurrently --kill-others --names client,server \"npm run dev:client\" \"npm run dev:server\"",
-    "dev:client": "sass --watch --poll --no-source-map ../client/index.scss:../client/index.css",
-    "dev:server": "nodemon --legacy-watch --watch src --watch index.js --ext js,json --delay 300ms index.js"
-  },
   "author": "Chvanov Ilya",
   "license": "ISC",
-  "dependencies": {
-    "express": "^5.3.0"
-  },
   "devDependencies": {
-    "concurrently": "^10.1.0",
-    "nodemon": "^3.1.14",
     "sass": "^1.89.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false
   },
   "engines": {
     "node": "24.x"
   },
-  "allowScripts": {
-    "@parcel/watcher": false
+  "scripts": {
+    "build:css": "node node_modules/sass/sass.js --no-source-map ../client/scss/style.scss ../client/style.css",
+    "watch:css": "npm run build:css -- --watch --poll",
+    "start": "npm run build:css && node index.js",
+    "dev": "node dev.js"
   }
 }

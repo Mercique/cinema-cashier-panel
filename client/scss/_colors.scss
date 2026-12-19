@@ -1,4 +1,5 @@
-.app {
+/* Светлая и тёмная темы */
+body {
   color-scheme: light;
   --background: #f7f7fc;
   --surface: #ffffff;
@@ -6,15 +7,16 @@
   --muted: #65647b;
   --border: #dfdfed;
   --primary: #6040d5;
-  --on-primary: #ffffff;
   --hover: #f0ecff;
+  --active: #dcd5f6;
+  --status-shadow: rgba(101, 100, 123, 0.14);
+  --success-shadow: rgba(20, 128, 100, 0.14);
+  --error-shadow: rgba(184, 51, 72, 0.14);
   --success: #148064;
-  --warning: #975100;
-  --on-action: #ffffff;
   --error: #b83348;
 }
 
-.app--dark {
+body.dark {
   color-scheme: dark;
   --background: #11121d;
   --surface: #191a29;
@@ -22,10 +24,11 @@
   --muted: #b4b3cc;
   --border: #34354c;
   --primary: #b8a5ff;
-  --on-primary: #211743;
   --hover: #30294b;
+  --active: #3c3958;
+  --status-shadow: rgba(180, 179, 204, 0.14);
+  --success-shadow: rgba(80, 214, 174, 0.14);
+  --error-shadow: rgba(255, 148, 160, 0.14);
   --success: #50d6ae;
-  --warning: #ffc465;
-  --on-action: #161321;
   --error: #ff94a0;
 }
