@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Сервер кабинета кассира кинотеатра (ТРВП-004) на Node.js и Express с API афиши, тестовым входом и компиляцией SCSS",
   "type": "module",
   "main": "./index.js",
   "author": "Chvanov Ilya",
