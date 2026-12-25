@@ -2,8 +2,8 @@
 @use "../components/header/header";
 @use "../components/breadcrumbs/breadcrumbs";
 @use "../components/main/main";
-@use "../modules/movies/styles/movies";
+@use "../modules/movies/styles/moviesStyles";
 @use "../components/notFound/notFound";
 @use "../components/footer/footer";
-@use "../modules/account/styles/modals";
-@use "../modules/account/styles/account";
+@use "../modules/account/styles/accountLoginModal";
+@use "../modules/account/styles/accountProfilePage";

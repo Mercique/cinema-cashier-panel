@@ -1,13 +1,12 @@
 import { LOGIN, PAGE } from "./constants.js";
 import { FILMS_PATH, ACCOUNT_PATH } from "./routes.js";
-import { header, setupTheme } from "../components/header/header.js";
-import { breadcrumbs } from "../components/breadcrumbs/breadcrumbs.js";
-import { main } from "../components/main/main.js";
-import { loadMovies } from "../modules/movies/index.js";
-import { loadMoviePage } from "../modules/movies/components/moviePage.js";
-import { notFound } from "../components/notFound/notFound.js";
-import { footer } from "../components/footer/footer.js";
-import { accountPage, currentUser, loginModal, setupLoginModal } from "../modules/account/index.js";
+import { setupTheme } from "./theme.js";
+import { App } from "../components/app/App.js";
+import { Breadcrumbs } from "../components/breadcrumbs/Breadcrumbs.js";
+import { Main } from "../components/main/Main.js";
+import { NotFound } from "../components/notFound/NotFound.js";
+import { AccountProfilePage, accountSession, accountLoginSetup } from "../modules/account/index.js";
+import { MOVIES, MoviesDetailsPage, moviesApi, moviesPosterError } from "../modules/movies/index.js";
 
 const isHome = location.pathname === "/" || location.pathname === "/index.html";
 const filmId = location.pathname.split("/")[2];
@@ -15,29 +14,73 @@ const filmPath = FILMS_PATH + "/" + filmId;
 const isFilm = filmId && (location.pathname === filmPath || location.pathname === filmPath + "/");
 const isAccount = location.pathname === ACCOUNT_PATH || location.pathname === ACCOUNT_PATH + "/";
 
-function renderPage() {
-  const user = currentUser();
-  if (isAccount && !user) return location.replace("/");
+const notFoundTitle = "404 — " + PAGE.notFound;
 
-  const title = isAccount ? LOGIN.title : isFilm ? "Фильм" : `404 — ${PAGE.notFound}`;
-  document.title = isHome || isFilm ? PAGE.name : `${title} | ${PAGE.name}`;
-  const content = isHome ? main() : isAccount ? accountPage(user) : isFilm ? "<main></main>" : notFound();
-  document.body.innerHTML = `
-    ${header()}
-    ${isHome ? "" : breadcrumbs(title)}
-    ${content}
-    ${footer()}
-    ${loginModal()}
-  `;
-
-  setupTheme();
-  setupLoginModal(isAccount ? () => location.replace("/") : null);
-
-  if (isHome) loadMovies();
-  if (isFilm) loadMoviePage(filmId);
+function initialPage(user) {
+  if (isHome) {
+    return { content: Main({ status: MOVIES.loading }) };
+  }
+  if (isAccount) {
+    return { title: LOGIN.title, content: AccountProfilePage({ user }) };
+  }
+  if (isFilm) {
+    return { title: "Фильм", content: MoviesDetailsPage({ status: MOVIES.loading }) };
+  }
+  return { title: notFoundTitle, content: NotFound() };
 }
 
+async function loadFilms(main) {
+  let films;
+  try {
+    films = await moviesApi();
+  } catch {
+    main.outerHTML = isHome ? Main({ status: MOVIES.error }) : MoviesDetailsPage({ status: MOVIES.error });
+    return;
+  }
+
+  if (!main.isConnected) {
+    return;
+  }
+  if (isHome) {
+    main.outerHTML = Main({ films });
+    return;
+  }
+
+  const movie = films.find((item) => {
+    return item.id === filmId;
+  });
+  const title = movie ? movie.title : notFoundTitle;
+  document.title = title + " | " + PAGE.name;
+  document.querySelector(".breadcrumbs").outerHTML = Breadcrumbs({ title });
+  main.outerHTML = movie ? MoviesDetailsPage({ movie }) : NotFound();
+}
+
+function renderPage() {
+  const user = accountSession();
+  if (isAccount && !user) {
+    return location.replace("/");
+  }
+
+  const page = initialPage(user);
+  document.title = isHome || isFilm ? PAGE.name : page.title + " | " + PAGE.name;
+  document.body.innerHTML = App(page);
+  setupTheme();
+  accountLoginSetup(user, () => {
+    if (isAccount) {
+      return location.replace("/");
+    }
+    location.reload();
+  });
+
+  if (isHome || isFilm) {
+    loadFilms(document.querySelector("main"));
+  }
+}
+
+document.body.addEventListener("error", moviesPosterError, true);
 renderPage();
 window.addEventListener("pageshow", (event) => {
-  if (event.persisted) renderPage();
+  if (event.persisted) {
+    renderPage();
+  }
 });

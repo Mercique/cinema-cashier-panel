@@ -1,0 +1,23 @@
+<svg class="placeholder" xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+  <defs class="placeholder-defs">
+    <linearGradient class="placeholder-gradient" id="background" x2="1" y2="1">
+      <stop class="placeholder-stop" stop-color="#402036"/>
+      <stop class="placeholder-stop" offset="1" stop-color="#141519"/>
+    </linearGradient>
+    <pattern class="placeholder-film" id="film" width="360" height="36" patternUnits="userSpaceOnUse">
+      <rect class="placeholder-hole" x="14" y="7" width="14" height="22" rx="3" fill="#ffffff" opacity=".09"/>
+      <rect class="placeholder-hole" x="332" y="7" width="14" height="22" rx="3" fill="#ffffff" opacity=".09"/>
+    </pattern>
+  </defs>
+  <rect class="placeholder-background" width="360" height="540" fill="url(#background)"/>
+  <rect class="placeholder-strip" width="360" height="540" fill="url(#film)"/>
+  <g class="placeholder-icon" stroke="#ff83c9" stroke-width="7" fill="none" stroke-linejoin="round">
+    <path class="clapper-body" d="M124 183h112v59q0 10-10 10h-92q-10 0-10-10z"/>
+    <g class="clapper-top" transform="rotate(-12 124 183)">
+      <rect class="clapper-bar" x="124" y="158" width="112" height="25" rx="4"/>
+      <path class="clapper-stripes" d="M144 158l15 25m15-25 15 25m15-25 15 25"/>
+    </g>
+    <path class="clapper-play" d="M172 205v24l21-12z" fill="#ff83c9"/>
+  </g>
+  <text class="placeholder-text" x="180" y="304" text-anchor="middle" fill="#fcebf5" font-family="sans-serif" font-size="24">Нет постера</text>
+</svg>

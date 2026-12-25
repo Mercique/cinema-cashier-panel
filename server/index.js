@@ -1,13 +1,11 @@
-import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import express from "express";
+import { compileAsync } from "sass";
 import { FILMS_PATH, ACCOUNT_PATH } from "../client/js/routes.js";
-import { getHealth } from "./api/health.js";
 import { movies } from "./api/movies.js";
-import {
-  DEFAULT_PORT, MAX_PORT, API_PATH, MOVIES_PATH, HOME_PAGE, FILES, ERRORS,
-} from "./constants/index.js";
+import { login } from "./api/account.js";
+import { DEFAULT_PORT, MAX_PORT, API_PATH, MOVIES_PATH, ERRORS } from "./constants/index.js";
 
 const envFile = path.join(import.meta.dirname, ".env");
 if (existsSync(envFile)) {
@@ -19,84 +17,76 @@ if (!Number.isInteger(port) || port < 1 || port > MAX_PORT) {
   throw new Error(ERRORS.invalidPort);
 }
 
-function sendJson(res, status, data) {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
-  res.end(JSON.stringify(data));
-}
-
+const app = express();
 const clientDir = path.join(import.meta.dirname, "../client");
+const publicDir = path.join(clientDir, "public");
+const homePage = path.join(publicDir, "index.html");
 
-const development = process.argv.includes("--dev");
-let version = Date.now();
-if (development) {
-  process.on("message", () => { version = Date.now(); });
-  process.on("disconnect", () => process.exit());
-}
-
-const server = createServer(async (req, res) => {
-  const url = req.url.split("?")[0];
-  const canRead = req.method === "GET" || req.method === "HEAD";
-
-  if (development && url === "/__version") {
-    return sendJson(res, 200, version);
-  }
-
-  if (url === API_PATH || url.startsWith(API_PATH + "/")) {
-    if (canRead && (url === MOVIES_PATH || url === MOVIES_PATH + "/")) {
-      return sendJson(res, 200, movies);
-    }
-
-    const health = getHealth(url);
-    if (canRead && health) {
-      return sendJson(res, 200, health);
-    }
-
-    return sendJson(res, 404, { success: false, message: ERRORS.route });
-  }
-
-  const filmId = url.split("/")[2];
-  const filmPath = FILMS_PATH + "/" + filmId;
-  const isFilm = (url === filmPath || url === filmPath + "/") && movies.some(({ id }) => id === filmId);
-  const isAccount = url === ACCOUNT_PATH || url === ACCOUNT_PATH + "/";
-  const isPage = isFilm || url === "/" || isAccount;
-  const notFound = !isPage && !Object.hasOwn(FILES, url);
-  const wantsPage = req.headers.accept?.includes("text/html") || !path.extname(url);
-  if (!canRead || (notFound && !wantsPage)) {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    return res.end(ERRORS.page);
-  }
-
-  const file = isPage || notFound ? HOME_PAGE : url;
-  try {
-    let content = await readFile(path.join(clientDir, file));
-    if (development && file === HOME_PAGE) {
-      const reload = `<script>
-        setInterval(async () => {
-          try {
-            const response = await fetch("/__version", { cache: "no-store" });
-            if (response.ok && await response.json() !== ${version}) {
-              location.reload();
-            }
-          } catch {
-            // При перезапуске сервер может не ответить, просто пробую ещё раз
-          }
-        }, 700);
-      </script>`;
-      content = content.toString().replace("</body>", reload + "</body>");
-    }
-    res.writeHead(notFound ? 404 : 200, { "Content-Type": FILES[file] + "; charset=utf-8" });
-    res.end(content);
-  } catch (error) {
-    console.error(error);
-    sendJson(res, 500, { success: false, message: ERRORS.file });
-  }
+app.get(MOVIES_PATH, (req, res) => {
+  return res.json(movies);
+});
+app.post(API_PATH + ACCOUNT_PATH, express.json(), login);
+app.use(API_PATH, (req, res) => {
+  res.status(404).json({ status: 404, code: "NOT_FOUND", message: ERRORS.route, fields: [] });
 });
 
-server.on("error", (error) => {
-  console.error(error.code === "EADDRINUSE" ? `Порт ${port} уже занят` : error.message);
-  process.exitCode = 1;
+app.use(API_PATH, (error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+  const status = error.status || 500;
+  const invalidRequest = status < 500;
+  res.status(status).json({
+    status,
+    code: invalidRequest ? "INVALID_REQUEST" : "SERVER_ERROR",
+    message: invalidRequest ? "Некорректный запрос." : "Ошибка сервера. Попробуйте позже.",
+    fields: [],
+  });
 });
 
-server.listen(port, () => {
-  console.log(`Сервер запущен на http://localhost:${port}`);
+app.use(express.static(publicDir, { redirect: false }));
+
+app.get(
+  ["/js/*file.js", "/components/*file.js", "/modules/*file.js"],
+  express.static(clientDir)
+);
+
+app.get("/style.css", async (req, res) => {
+  const { css } = await compileAsync(path.join(clientDir, "styles/style.scss"));
+  res.type("css").send(css);
+});
+
+app.get(ACCOUNT_PATH, (req, res) => {
+  return res.sendFile(homePage);
+});
+app.get(FILMS_PATH + "/:id", (req, res) => {
+  const exists = movies.some(({ id }) => {
+    return id === req.params.id;
+  });
+  res.status(exists ? 200 : 404).sendFile(homePage);
+});
+
+app.use((req, res) => {
+  const wantsPage = req.headers.accept?.includes("text/html") || !path.extname(req.path);
+  if ((req.method === "GET" || req.method === "HEAD") && wantsPage) {
+    return res.status(404).sendFile(homePage);
+  }
+  res.status(404).type("text").send(ERRORS.page);
+});
+
+app.use((error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+  console.error(error);
+  res.status(error.status || 500).type("text").send(ERRORS.file);
+});
+
+app.listen(port, (error) => {
+  if (error) {
+    console.error(error.code === "EADDRINUSE" ? "Порт " + port + " уже занят" : error.message);
+    process.exitCode = 1;
+    return;
+  }
+  console.log("Сервер запущен на http://localhost:" + port);
 });

@@ -6,7 +6,7 @@ export const movies = [
     description: "Дом Атрейдесов получает во владение пустынную планету Арракис, единственный источник пряности во Вселенной. Юного Пола ждёт встреча с людьми, которых он видел во снах.",
     genre: "Фантастика",
     format: "3D",
-    poster: "/modules/movies/posters/dune.jpg",
+    poster: "/assets/posters/dune.jpg",
   },
   {
     id: "2",
@@ -14,7 +14,7 @@ export const movies = [
     description: "Мигель мечтает стать музыкантом, хотя в его семье музыка под запретом. В День мёртвых он попадает в мир предков и узнаёт, откуда взялся этот запрет.",
     genre: "Мультфильм",
     format: "3D",
-    poster: "/modules/movies/posters/coco.jpg",
+    poster: "/assets/posters/coco.jpg",
   },
   {
     id: "3",
@@ -22,7 +22,7 @@ export const movies = [
     description: "Дом Кобб крадёт секреты, проникая в чужие сны. Чтобы вернуться домой к детям, ему предстоит подбросить человеку идею так, чтобы тот счёл её своей.",
     genre: "Триллер",
     format: "2D",
-    poster: "/modules/movies/posters/inception.jpg",
+    poster: "/assets/posters/inception.jpg",
   },
   {
     id: "4",
@@ -30,7 +30,7 @@ export const movies = [
     description: "Однажды Барби просыпается и обнаруживает, что её пятки касаются пола. За ответами она отправляется в реальный мир, а следом за ней увязывается Кен.",
     genre: "Комедия",
     format: "2D",
-    poster: "/modules/movies/posters/barbie.jpg",
+    poster: "/assets/posters/barbie.jpg",
   },
   {
     id: "5",
@@ -38,7 +38,7 @@ export const movies = [
     description: "Загадочник убивает влиятельных жителей Готэма и на каждом месте преступления оставляет послание Бэтмену. Улики ведут к тайнам семьи Уэйнов.",
     genre: "Детектив",
     format: "2D",
-    poster: "/modules/movies/posters/batman.jpg",
+    poster: "/assets/posters/batman.jpg",
   },
   {
     id: "6",
@@ -46,7 +46,7 @@ export const movies = [
     description: "Пока на Земле гибнут урожаи, бывший пилот Купер отправляется на поиски нового дома для человечества. На одной из далёких планет каждый час стоит ему семи лет жизни его детей на Земле.",
     genre: "Фантастика",
     format: "2D",
-    poster: "/modules/movies/posters/interstellar.jpg",
+    poster: "/assets/posters/interstellar.jpg",
   },
   {
     id: "7",
@@ -54,7 +54,7 @@ export const movies = [
     description: "Бывший морпех Джейк Салли управляет телом аватара, чтобы войти в доверие к народу на’ви. Чем ближе он узнаёт жителей Пандоры, тем труднее ему выполнять приказы.",
     genre: "Фантастика",
     format: "3D",
-    poster: "/modules/movies/posters/avatar.jpg",
+    poster: "/assets/posters/avatar.jpg",
   },
   {
     id: "8",
@@ -62,7 +62,7 @@ export const movies = [
     description: "Начинающая актриса Миа и джазовый пианист Себастьян влюбляются друг в друга в Лос-Анджелесе. Первые успехи в карьере ставят под вопрос их совместные планы.",
     genre: "Мюзикл",
     format: "2D",
-    poster: "/modules/movies/posters/lalaland.jpg",
+    poster: "/assets/posters/lalaland.jpg",
   },
   {
     id: "9",
@@ -70,7 +70,7 @@ export const movies = [
     description: "Фуриоса угоняет боевую фуру, чтобы вывезти из Цитадели жён Несмертного Джо. В погоне через пустыню её неожиданным союзником становится Макс.",
     genre: "Боевик",
     format: "3D",
-    poster: "/modules/movies/posters/mad-max.jpg",
+    poster: "/assets/posters/mad-max.jpg",
   },
   {
     id: "10",
@@ -78,7 +78,7 @@ export const movies = [
     description: "Учитель музыки Джо Гарднер наконец получает шанс сыграть с известной джазовой группой, но по дороге домой проваливается в люк. Теперь ему нужно успеть вернуться в своё тело до концерта.",
     genre: "Мультфильм",
     format: "3D",
-    poster: "/modules/movies/posters/soul.jpg",
+    poster: "/assets/posters/soul.jpg",
   },
   {
     id: "11",
@@ -86,7 +86,7 @@ export const movies = [
     description: "Физик Роберт Оппенгеймер возглавляет секретную лабораторию в Лос-Аламосе. После создания первой атомной бомбы он пытается повлиять на судьбу ядерного оружия.",
     genre: "Драма",
     format: "2D",
-    poster: "/modules/movies/posters/oppenheimer.jpg",
+    poster: "/assets/posters/oppenheimer.jpg",
   },
   {
     id: "12",
@@ -94,6 +94,6 @@ export const movies = [
     description: "Крыс Реми мечтает стать шеф-поваром. На кухне парижского ресторана он обнаруживает, что может управлять движениями юного Лингвини, дёргая его за волосы.",
     genre: "Мультфильм",
     format: "2D",
-    poster: "/modules/movies/posters/ratatouille.jpg",
+    poster: "/assets/posters/ratatouille.jpg",
   },
 ];

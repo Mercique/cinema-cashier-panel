@@ -13,14 +13,9 @@ export const LOGIN = {
   password: "Пароль",
   close: "Закрыть окно входа",
   logout: "Выйти",
-  error: "Неверный логин или пароль.",
-  key: "mockUsername",
+  unavailable: "Не удалось выполнить вход. Попробуйте ещё раз.",
+  key: "currentUser",
 };
-
-export const MOCK_USERS = [
-  { username: "cashier", password: "cashier123", role: "Кассир" },
-  { username: "visitor", password: "visitor123", role: "Посетитель" },
-];
 
 export const THEME = {
   key: "theme",

@@ -1,4 +1,5 @@
-export { loginModal, setupLoginModal } from "./components/loginModal.js";
-export { accountPage } from "./components/accountPage.js";
-export { accountIcon } from "./components/accountIcon.js";
-export { currentUser } from "./tools/session.js";
+export { AccountLoginModal } from "./components/AccountLoginModal.js";
+export { AccountProfilePage } from "./components/AccountProfilePage.js";
+export { AccountUserIcon } from "./components/AccountUserIcon.js";
+export { accountSession } from "./tools/accountSession.js";
+export { accountLoginSetup } from "./tools/accountLoginSetup.js";
