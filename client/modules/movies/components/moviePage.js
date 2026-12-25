@@ -6,18 +6,21 @@ import { setPoster } from "../utils/setPoster.js";
 
 export async function loadMoviePage(id) {
   const main = document.querySelector("main");
+  const currentPage = document.querySelector('.breadcrumbs [aria-current="page"]');
   main.textContent = MOVIES.loading;
 
   try {
     const movies = await getMovies();
     const movie = movies.find((item) => item.id === id);
     if (!movie) {
-      document.title = `404 — ${PAGE.notFound} | ${PAGE.name}`;
+      currentPage.textContent = `404 — ${PAGE.notFound}`;
+      document.title = `${currentPage.textContent} | ${PAGE.name}`;
       main.outerHTML = notFound();
       return;
     }
 
     document.title = `${movie.title} | ${PAGE.name}`;
+    currentPage.textContent = movie.title;
     main.className = "movie-details";
     main.innerHTML = `
       <img alt="">
@@ -25,7 +28,6 @@ export async function loadMoviePage(id) {
         <h1></h1>
         <p class="movie-meta"></p>
         <p class="movie-description"></p>
-        <a class="primary-button" href="/">${PAGE.home}</a>
       </div>
     `;
     setPoster(main.querySelector("img"), movie.poster);

@@ -1,9 +1,10 @@
+import { FILMS_PATH } from "../../../js/routes.js";
 import { setPoster } from "../utils/setPoster.js";
 
 export function movieCard({ id, title, poster, format, genre }) {
   const card = document.createElement("a");
   card.className = "movie-card";
-  card.href = `/films/${id}`;
+  card.href = `${FILMS_PATH}/${id}`;
   card.innerHTML = `
     <img alt="">
     <div class="movie-caption">

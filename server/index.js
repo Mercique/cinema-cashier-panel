@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { FILMS_PATH, ACCOUNT_PATH } from "../client/js/routes.js";
 import { getHealth } from "./api/health.js";
 import { movies } from "./api/movies.js";
 import {
@@ -53,9 +54,11 @@ const server = createServer(async (req, res) => {
     return sendJson(res, 404, { success: false, message: ERRORS.route });
   }
 
-  const filmId = url.match(/^\/films\/(\d+)\/?$/)?.[1];
-  const isFilm = filmId && movies.some(({ id }) => id === filmId);
-  const isPage = isFilm || url === "/" || url === "/account" || url === "/account/";
+  const filmId = url.split("/")[2];
+  const filmPath = FILMS_PATH + "/" + filmId;
+  const isFilm = (url === filmPath || url === filmPath + "/") && movies.some(({ id }) => id === filmId);
+  const isAccount = url === ACCOUNT_PATH || url === ACCOUNT_PATH + "/";
+  const isPage = isFilm || url === "/" || isAccount;
   const notFound = !isPage && !Object.hasOwn(FILES, url);
   const wantsPage = req.headers.accept?.includes("text/html") || !path.extname(url);
   if (!canRead || (notFound && !wantsPage)) {

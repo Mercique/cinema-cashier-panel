@@ -1,4 +1,5 @@
 import { PAGE, LOGIN, THEME } from "../../js/constants.js";
+import { ACCOUNT_PATH } from "../../js/routes.js";
 import { accountIcon } from "../../modules/account/index.js";
 
 export function header() {
@@ -13,7 +14,7 @@ export function header() {
         <button id="login-button" class="primary-button" type="button" aria-haspopup="dialog">
           ${accountIcon} ${LOGIN.button}
         </button>
-        <a id="account-button" class="primary-button" href="/account" hidden
+        <a id="account-button" class="primary-button" href="${ACCOUNT_PATH}" hidden
            title="${LOGIN.title}" aria-label="${LOGIN.title}">
           ${accountIcon}
         </a>

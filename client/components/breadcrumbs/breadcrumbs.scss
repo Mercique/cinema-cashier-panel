@@ -1,0 +1,26 @@
+@use "../../styles/constants" as *;
+
+.breadcrumbs {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  padding: 1.5rem $page-padding 0;
+  color: var(--muted);
+  font-size: $small-font;
+  overflow-wrap: anywhere;
+
+  a {
+    flex-shrink: 0;
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  & + main {
+    padding-top: 1.5rem;
+  }
+}

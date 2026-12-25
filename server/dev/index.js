@@ -32,6 +32,7 @@ for (const name of readdirSync("../client", { recursive: true })) {
     continue;
   }
   watch("../client/" + name, () => {
+    if (name.endsWith("routes.js")) return restartServer();
     if (name.endsWith(".scss") && !buildStyles()) {
       return;
     }
