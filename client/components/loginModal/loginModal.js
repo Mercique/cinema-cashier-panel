@@ -31,9 +31,11 @@ export function setupLoginModal() {
   button.addEventListener("click", () => modal.showModal());
   modal.querySelector(".close-button").addEventListener("click", () => modal.close());
 
-  // Форма занимает всё окно, поэтому клик по самому dialog означает клик по фону.
+  // Форма занимает всё окно, поэтому клик по dialog считаю кликом по фону
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.close();
+    if (event.target === modal) {
+      modal.close();
+    }
   });
 
   modal.addEventListener("close", () => {

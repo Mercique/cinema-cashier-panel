@@ -1,6 +1,7 @@
 @use "base";
 @use "../components/header/header";
 @use "../components/main/main";
+@use "../modules/movies/styles/movies";
 @use "../components/notFound/notFound";
 @use "../components/footer/footer";
 @use "../components/serverStatus/serverStatus";

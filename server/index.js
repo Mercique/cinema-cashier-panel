@@ -3,8 +3,9 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { getHealth } from "./api/health.js";
+import { movies } from "./api/movies.js";
 import {
-  DEFAULT_PORT, MAX_PORT, API_PATH, HOME_PAGE, FILES, ERRORS,
+  DEFAULT_PORT, MAX_PORT, API_PATH, MOVIES_PATH, HOME_PAGE, FILES, ERRORS,
 } from "./constants/index.js";
 
 const envFile = path.join(import.meta.dirname, ".env");
@@ -40,6 +41,10 @@ const server = createServer(async (req, res) => {
   }
 
   if (url === API_PATH || url.startsWith(API_PATH + "/")) {
+    if (canRead && (url === MOVIES_PATH || url === MOVIES_PATH + "/")) {
+      return sendJson(res, 200, movies);
+    }
+
     const health = getHealth(url);
     if (canRead && health) {
       return sendJson(res, 200, health);
@@ -48,14 +53,16 @@ const server = createServer(async (req, res) => {
     return sendJson(res, 404, { success: false, message: ERRORS.route });
   }
 
-  const notFound = url !== "/" && !Object.hasOwn(FILES, url);
+  const filmId = url.match(/^\/films\/(\d+)\/?$/)?.[1];
+  const isFilm = filmId && movies.some(({ id }) => id === filmId);
+  const notFound = url !== "/" && !isFilm && !Object.hasOwn(FILES, url);
   const wantsPage = req.headers.accept?.includes("text/html") || !path.extname(url);
   if (!canRead || (notFound && !wantsPage)) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end(ERRORS.page);
   }
 
-  const file = url === "/" || notFound ? HOME_PAGE : url;
+  const file = url === "/" || isFilm || notFound ? HOME_PAGE : url;
   try {
     let content = await readFile(path.join(clientDir, file));
     if (development && file === HOME_PAGE) {
@@ -63,9 +70,11 @@ const server = createServer(async (req, res) => {
         setInterval(async () => {
           try {
             const response = await fetch("/__version", { cache: "no-store" });
-            if (response.ok && await response.json() !== ${version}) location.reload();
+            if (response.ok && await response.json() !== ${version}) {
+              location.reload();
+            }
           } catch {
-            // Во время перезапуска сервер временно недоступен.
+            // При перезапуске сервер может не ответить, просто пробую ещё раз
           }
         }, 700);
       </script>`;
