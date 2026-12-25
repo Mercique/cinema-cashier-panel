@@ -1,5 +1,4 @@
 import { PAGE } from "../../js/constants.js";
-import { serverStatus } from "../serverStatus/serverStatus.js";
 
 export function footer() {
   const currentYear = new Date().getFullYear();
@@ -7,15 +6,8 @@ export function footer() {
 
   return `
     <footer>
-      <div class="project">
-        <strong id="copyright">© ${years} ${PAGE.name}</strong>
-        <span id="course">Проект по курсу «${PAGE.course}»</span>
-      </div>
-      <div>
-        <strong id="author">${PAGE.author}</strong>
-        <span id="group">Студент группы ${PAGE.group}</span>
-      </div>
-      ${serverStatus()}
+      <strong id="copyright">© ${years} ${PAGE.name}</strong>
+      <span id="course">Проект по курсу «${PAGE.course}»</span>
     </footer>
   `;
 }

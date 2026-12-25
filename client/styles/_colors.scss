@@ -14,11 +14,6 @@ body {
   --border: #ded8df;
   --hover: #fcebf5;
   --active: #f6d5e9;
-  --status-shadow: rgba(105, 97, 106, 0.14);
-  --success-shadow: rgba(20, 128, 100, 0.14);
-  --error-shadow: rgba(184, 51, 72, 0.14);
-  --success: #148064;
-  --error: #b83348;
 }
 
 body.dark {
@@ -31,9 +26,4 @@ body.dark {
   --accent: #ff83c9;
   --hover: #321d2b;
   --active: #482039;
-  --status-shadow: rgba(181, 178, 187, 0.14);
-  --success-shadow: rgba(80, 214, 174, 0.14);
-  --error-shadow: rgba(255, 148, 160, 0.14);
-  --success: #50d6ae;
-  --error: #ff94a0;
 }

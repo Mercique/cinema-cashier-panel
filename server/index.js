@@ -55,14 +55,15 @@ const server = createServer(async (req, res) => {
 
   const filmId = url.match(/^\/films\/(\d+)\/?$/)?.[1];
   const isFilm = filmId && movies.some(({ id }) => id === filmId);
-  const notFound = url !== "/" && !isFilm && !Object.hasOwn(FILES, url);
+  const isPage = isFilm || url === "/" || url === "/account" || url === "/account/";
+  const notFound = !isPage && !Object.hasOwn(FILES, url);
   const wantsPage = req.headers.accept?.includes("text/html") || !path.extname(url);
   if (!canRead || (notFound && !wantsPage)) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end(ERRORS.page);
   }
 
-  const file = url === "/" || isFilm || notFound ? HOME_PAGE : url;
+  const file = isPage || notFound ? HOME_PAGE : url;
   try {
     let content = await readFile(path.join(clientDir, file));
     if (development && file === HOME_PAGE) {

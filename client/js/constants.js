@@ -4,8 +4,6 @@ export const PAGE = {
   home: "На главную",
   notFound: "Страница не найдена",
   course: "Технологии разработки веб-приложений",
-  author: "Чванов Илья Александрович",
-  group: "РК6-72Б",
 };
 
 export const LOGIN = {
@@ -14,8 +12,15 @@ export const LOGIN = {
   username: "Логин",
   password: "Пароль",
   close: "Закрыть окно входа",
-  notice: "Вход пока недоступен. Данные не отправляются.",
+  logout: "Выйти",
+  error: "Неверный логин или пароль.",
+  key: "mockUsername",
 };
+
+export const MOCK_USERS = [
+  { username: "cashier", password: "cashier123", role: "Кассир" },
+  { username: "visitor", password: "visitor123", role: "Посетитель" },
+];
 
 export const THEME = {
   key: "theme",
@@ -23,13 +28,4 @@ export const THEME = {
   dark: "dark",
   lightLabel: "Светлая тема",
   darkLabel: "Тёмная тема",
-};
-
-export const SERVER = {
-  url: "/api/health",
-  ok: "ok",
-  checking: "Проверяем связь…",
-  online: "Сервер подключён",
-  offline: "Сервер недоступен",
-  error: "Неожиданный ответ сервера",
 };
