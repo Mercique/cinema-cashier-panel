@@ -45,8 +45,11 @@ html:has(.modal[open]) {
 
     &.is-invalid {
       border-color: var(--error);
-      outline-color: var(--error);
-      box-shadow: inset 0 0 0 1px var(--error);
+
+      &:focus-visible {
+        outline-color: var(--error);
+        outline-offset: -2px;
+      }
     }
   }
 

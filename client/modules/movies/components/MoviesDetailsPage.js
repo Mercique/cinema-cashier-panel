@@ -1,11 +1,12 @@
 import { escapeHtml } from "../../../js/escapeHtml.js";
 import { MoviesPoster } from "./MoviesPoster.js";
+import { MoviesStatus } from "./MoviesStatus.js";
 
 export function MoviesDetailsPage({ movie, status }) {
   if (!movie) {
     return `
       <main class="movie-status-page">
-        <p class="movies-status">${status}</p>
+        ${MoviesStatus({ status })}
       </main>
     `;
   }

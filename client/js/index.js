@@ -6,7 +6,13 @@ import { Breadcrumbs } from "../components/breadcrumbs/Breadcrumbs.js";
 import { Main } from "../components/main/Main.js";
 import { NotFound } from "../components/notFound/NotFound.js";
 import { AccountProfilePage, accountSession, accountLoginSetup } from "../modules/account/index.js";
-import { MOVIES, MoviesDetailsPage, moviesApi, moviesPosterError } from "../modules/movies/index.js";
+import {
+  MOVIES,
+  MoviesDetailsPage,
+  moviesApi,
+  moviesPosterError,
+  moviesSearch,
+} from "../modules/movies/index.js";
 
 const isHome = location.pathname === "/" || location.pathname === "/index.html";
 const filmId = location.pathname.split("/")[2];
@@ -31,18 +37,24 @@ function initialPage(user) {
 
 async function loadFilms(main) {
   let films;
+  let status;
   try {
     films = await moviesApi();
   } catch {
-    main.outerHTML = isHome ? Main({ status: MOVIES.error }) : MoviesDetailsPage({ status: MOVIES.error });
-    return;
+    status = MOVIES.error;
   }
 
   if (!main.isConnected) {
     return;
   }
+  if (!films?.length) {
+    status ??= MOVIES.empty;
+    main.outerHTML = isHome ? Main({ status }) : MoviesDetailsPage({ status });
+    return;
+  }
   if (isHome) {
     main.outerHTML = Main({ films });
+    moviesSearch(document.querySelector(".movies"));
     return;
   }
 
