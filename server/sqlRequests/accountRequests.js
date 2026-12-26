@@ -1,11 +1,6 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { executeQuery } from "../database/database.js";
+import { executeQuery, readSql } from "../database/database.js";
 
-const sqlDir = path.join(import.meta.dirname, "../database/sql");
-const internalQuery = readFileSync(path.join(sqlDir, "get_internal_user.sql"), "utf8");
-const externalQuery = readFileSync(path.join(sqlDir, "get_external_user.sql"), "utf8");
-const loginQuery = `${internalQuery}\nUNION ALL\n${externalQuery}\nLIMIT 2;`;
+const loginQuery = readSql("get_user_by_credentials.sql");
 
 export async function getUserByCredentials(username, password) {
   const users = await executeQuery(loginQuery, [username, password, username, password]);

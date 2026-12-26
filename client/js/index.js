@@ -5,7 +5,7 @@ import { App } from "../components/app/App.js";
 import { Breadcrumbs } from "../components/breadcrumbs/Breadcrumbs.js";
 import { Main } from "../components/main/Main.js";
 import { NotFound } from "../components/notFound/NotFound.js";
-import { AccountProfilePage, accountSession, accountLoginSetup } from "../modules/account/index.js";
+import { AccountProfilePage, accountSession, accountLoginSetup, loadSchedule } from "../modules/account/index.js";
 import {
   MOVIES,
   MoviesDetailsPage,
@@ -99,6 +99,8 @@ function renderPage() {
     loadFilms(document.querySelector("main"));
   } else if (isFilm) {
     loadFilm(document.querySelector("main"));
+  } else if (isAccount) {
+    loadSchedule(document.querySelector("main"));
   }
 }
 

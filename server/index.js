@@ -2,7 +2,9 @@ import path from "node:path";
 import express from "express";
 import { compileAsync } from "sass";
 import { FILMS_PATH, ACCOUNT_PATH } from "../client/js/routes.js";
-import { isMovieId, listMovies, showMovie } from "./api/movies.js";
+import { listMovies, showMovie } from "./api/movies.js";
+import { listHalls, listSessions, listBookings, changeSession } from "./api/schedule.js";
+import { changeBooking } from "./api/bookings.js";
 import { getMovieById } from "./sqlRequests/moviesRequests.js";
 import { login } from "./api/account.js";
 import { DEFAULT_PORT, API_PATH, MOVIES_PATH, ERRORS } from "./constants/index.js";
@@ -24,6 +26,15 @@ function isDatabaseUnavailable(error) {
 
 app.get(MOVIES_PATH, listMovies);
 app.get(MOVIES_PATH + "/:id", showMovie);
+app.get(API_PATH + "/halls", listHalls);
+app.get(API_PATH + "/sessions", listSessions);
+app.get(API_PATH + "/sessions/:id/bookings", listBookings);
+app.post(API_PATH + "/sessions/:id/bookings", express.json(), changeBooking);
+app.put(API_PATH + "/sessions/:id/bookings/:bookingId", express.json(), changeBooking);
+app.delete(API_PATH + "/sessions/:id/bookings/:bookingId", changeBooking);
+app.post(API_PATH + "/sessions", express.json(), changeSession);
+app.put(API_PATH + "/sessions/:id", express.json(), changeSession);
+app.delete(API_PATH + "/sessions/:id", changeSession);
 app.post(API_PATH + ACCOUNT_PATH, express.json(), login);
 app.use(API_PATH, (req, res) => {
   res.status(404).json({ 
@@ -73,11 +84,7 @@ app.get(ACCOUNT_PATH, (req, res) => {
 });
 app.get(FILMS_PATH + "/:id", async (req, res) => {
   const { id } = req.params;
-  if (!isMovieId(id)) {
-    return res.status(404).sendFile(homePage);
-  }
-
-  const movie = await getMovieById(Number(id));
+  const movie = await getMovieById(id);
   res.status(movie ? 200 : 404).sendFile(homePage);
 });
 

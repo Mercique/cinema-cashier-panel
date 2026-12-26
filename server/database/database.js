@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createConnection } from "mysql2/promise";
 
@@ -17,12 +17,22 @@ const settings = {
   charset: "utf8mb4",
 };
 
-export async function executeQuery(sql, params = []) {
+export function readSql(filename) {
+  return readFileSync(path.join(import.meta.dirname, "sql", filename), "utf8");
+}
+
+export async function withConnection(action) {
   const connection = await createConnection(settings);
   try {
-    const [rows] = await connection.execute(sql, params);
-    return rows;
+    return await action(connection);
   } finally {
     await connection.end();
   }
+}
+
+export function executeQuery(sql, params = []) {
+  return withConnection(async (connection) => {
+    const [rows] = await connection.execute(sql, params);
+    return rows;
+  });
 }
