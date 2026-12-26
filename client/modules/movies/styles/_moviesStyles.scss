@@ -96,7 +96,7 @@
     overflow-wrap: anywhere;
   }
 
-  &:not(:hover):not(:focus-visible) img:not(.poster-placeholder) + .movie-caption {
+  &:any-link:not(:hover):not(:focus-visible) img:not(.poster-placeholder) + .movie-caption {
     transform: translateY(100%);
   }
 
@@ -119,6 +119,21 @@
     border-radius: 0.3rem;
     color: var(--primary);
     background: var(--on-primary);
+  }
+}
+
+.movie-card-inactive {
+  img {
+    filter: grayscale(100%) brightness(65%);
+  }
+
+  .movie-caption {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  p {
+    color: var(--muted);
   }
 }
 

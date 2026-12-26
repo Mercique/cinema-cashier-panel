@@ -9,7 +9,8 @@ import { AccountProfilePage, accountSession, accountLoginSetup } from "../module
 import {
   MOVIES,
   MoviesDetailsPage,
-  moviesApi,
+  getMovies,
+  getMovieById,
   moviesPosterError,
   moviesSearch,
 } from "../modules/movies/index.js";
@@ -37,30 +38,40 @@ function initialPage(user) {
 
 async function loadFilms(main) {
   let films;
-  let status;
   try {
-    films = await moviesApi();
+    films = await getMovies();
   } catch {
-    status = MOVIES.error;
+    if (main.isConnected) {
+      main.outerHTML = Main({ status: MOVIES.error });
+    }
+    return;
   }
 
   if (!main.isConnected) {
     return;
   }
-  if (!films?.length) {
-    status ??= MOVIES.empty;
-    main.outerHTML = isHome ? Main({ status }) : MoviesDetailsPage({ status });
-    return;
-  }
-  if (isHome) {
-    main.outerHTML = Main({ films });
+  main.outerHTML = Main({ films });
+  if (films.length) {
     moviesSearch(document.querySelector(".movies"));
-    return;
+  }
+}
+
+async function loadFilm(main) {
+  let movie;
+  try {
+    movie = await getMovieById(filmId);
+  } catch (error) {
+    if (error.status !== 400 && error.status !== 404) {
+      if (main.isConnected) {
+        main.outerHTML = MoviesDetailsPage({ status: MOVIES.error });
+      }
+      return;
+    }
   }
 
-  const movie = films.find((item) => {
-    return item.id === filmId;
-  });
+  if (!main.isConnected) {
+    return;
+  }
   const title = movie ? movie.title : notFoundTitle;
   document.title = title + " | " + PAGE.name;
   document.querySelector(".breadcrumbs").outerHTML = Breadcrumbs({ title });
@@ -84,8 +95,10 @@ function renderPage() {
     location.reload();
   });
 
-  if (isHome || isFilm) {
+  if (isHome) {
     loadFilms(document.querySelector("main"));
+  } else if (isFilm) {
+    loadFilm(document.querySelector("main"));
   }
 }
 
