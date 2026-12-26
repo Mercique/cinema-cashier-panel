@@ -3,7 +3,7 @@ export const MOVIES = {
   fallbackPoster: "/assets/posters/placeholder.svg",
   title: "Сейчас в кино",
   inactive: "Не в прокате",
-  loading: "Загружаем афишу",
+  loading: "Загружаем афишу...",
   search: "Поиск по названию",
   searchDelay: 100,
   noMatches: "Фильмы не найдены! Попробуйте другое название",

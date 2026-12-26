@@ -1,16 +1,16 @@
-import { readFile } from "node:fs/promises";
-import { pool } from "../database/pool.js";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { executeQuery } from "../database/database.js";
 
-const sqlDir = new URL("../database/sql/", import.meta.url);
-const moviesQuery = await readFile(new URL("get_movies.sql", sqlDir), "utf8");
-const movieByIdQuery = await readFile(new URL("get_movie_by_id.sql", sqlDir), "utf8");
+const sqlDir = path.join(import.meta.dirname, "../database/sql");
+const moviesQuery = readFileSync(path.join(sqlDir, "get_movies.sql"), "utf8");
+const movieByIdQuery = readFileSync(path.join(sqlDir, "get_movie_by_id.sql"), "utf8");
 
-export async function getMovies() {
-  const [movies] = await pool.execute(moviesQuery);
-  return movies;
+export function getMovies() {
+  return executeQuery(moviesQuery);
 }
 
 export async function getMovieById(id) {
-  const [movies] = await pool.execute(movieByIdQuery, [id]);
+  const movies = await executeQuery(movieByIdQuery, [id]);
   return movies[0] ?? null;
 }

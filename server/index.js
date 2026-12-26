@@ -1,4 +1,3 @@
-import { pool } from "./database/pool.js";
 import path from "node:path";
 import express from "express";
 import { compileAsync } from "sass";
@@ -6,12 +5,9 @@ import { FILMS_PATH, ACCOUNT_PATH } from "../client/js/routes.js";
 import { isMovieId, listMovies, showMovie } from "./api/movies.js";
 import { getMovieById } from "./sqlRequests/moviesRequests.js";
 import { login } from "./api/account.js";
-import { DEFAULT_PORT, MAX_PORT, API_PATH, MOVIES_PATH, ERRORS } from "./constants/index.js";
+import { DEFAULT_PORT, API_PATH, MOVIES_PATH, ERRORS } from "./constants/index.js";
 
 const port = Number(process.env.PORT || DEFAULT_PORT);
-if (!Number.isInteger(port) || port < 1 || port > MAX_PORT) {
-  throw new Error(ERRORS.invalidPort);
-}
 
 const app = express();
 const clientDir = path.join(import.meta.dirname, "../client");
@@ -30,7 +26,12 @@ app.get(MOVIES_PATH, listMovies);
 app.get(MOVIES_PATH + "/:id", showMovie);
 app.post(API_PATH + ACCOUNT_PATH, express.json(), login);
 app.use(API_PATH, (req, res) => {
-  res.status(404).json({ status: 404, code: "NOT_FOUND", message: ERRORS.route, fields: [] });
+  res.status(404).json({ 
+    status: 404, 
+    code: "NOT_FOUND", 
+    message: ERRORS.route, 
+    fields: [] 
+  });
 });
 
 app.use(API_PATH, (error, req, res, next) => {
@@ -39,7 +40,10 @@ app.use(API_PATH, (error, req, res, next) => {
   }
   if (isDatabaseUnavailable(error)) {
     return res.status(503).json({
-      status: 503, code: "DATABASE_UNAVAILABLE", message: ERRORS.database, fields: [],
+      status: 503, 
+      code: "DATABASE_UNAVAILABLE", 
+      message: ERRORS.database, 
+      fields: [],
     });
   }
   const status = error.status || 500;
@@ -69,7 +73,11 @@ app.get(ACCOUNT_PATH, (req, res) => {
 });
 app.get(FILMS_PATH + "/:id", async (req, res) => {
   const { id } = req.params;
-  const movie = isMovieId(id) && await getMovieById(Number(id));
+  if (!isMovieId(id)) {
+    return res.status(404).sendFile(homePage);
+  }
+
+  const movie = await getMovieById(Number(id));
   res.status(movie ? 200 : 404).sendFile(homePage);
 });
 
@@ -102,14 +110,7 @@ const server = app.listen(port, (error) => {
 });
 
 function shutdown() {
-  server.close(async () => {
-    try {
-      await pool.end();
-    } catch (error) {
-      console.error("Ошибка закрытия пула MySQL", error.message);
-      process.exitCode = 1;
-    }
-  });
+  server.close();
 }
 
 process.once("SIGINT", shutdown);
