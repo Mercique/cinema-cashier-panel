@@ -8,19 +8,19 @@ export function moviesSearch(section) {
 
   search.addEventListener("input", () => {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      const query = search.value.trim().toLowerCase();
-      let found = false;
-
-      for (const card of cards) {
-        const title = card.querySelector(".movie-card-title").textContent;
-        card.hidden = !title.toLowerCase().includes(query);
-        if (!card.hidden) {
-          found = true;
-        }
-      }
-
-      status.hidden = found;
-    }, MOVIES.searchDelay);
+    timer = setTimeout(filterMovies, MOVIES.searchDelay);
   });
+
+  function filterMovies() {
+    const query = search.value.trim().toLowerCase();
+    let found = false;
+
+    for (const card of cards) {
+      const title = card.querySelector(".movie-card-title").textContent;
+      const matches = title.toLowerCase().includes(query);
+      card.hidden = !matches;
+      if (matches) found = true;
+    }
+    status.hidden = found;
+  }
 }

@@ -70,7 +70,7 @@ export function writeSession(id, data) {
     }
 
     const { movieId, hallId, startsAt } = data;
-    const values = [movieId, hallId, ...startsAt.split("T")];
+    const values = [movieId, hallId, startsAt.slice(0, 10), startsAt.slice(11)];
     if (id) {
       await db.execute(updateQuery, [...values, id]);
       return { id };

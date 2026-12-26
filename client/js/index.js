@@ -1,4 +1,5 @@
 import { LOGIN, PAGE } from "./constants.js";
+import { request } from "./api.js";
 import { FILMS_PATH, ACCOUNT_PATH } from "./routes.js";
 import { setupTheme } from "./theme.js";
 import { App } from "../components/app/App.js";
@@ -15,11 +16,12 @@ import {
   moviesSearch,
 } from "../modules/movies/index.js";
 
-const isHome = location.pathname === "/" || location.pathname === "/index.html";
-const filmId = location.pathname.split("/")[2];
+const path = location.pathname;
+const isHome = path === "/" || path === "/index.html";
+const filmId = path.split("/")[2];
 const filmPath = FILMS_PATH + "/" + filmId;
-const isFilm = filmId && (location.pathname === filmPath || location.pathname === filmPath + "/");
-const isAccount = location.pathname === ACCOUNT_PATH || location.pathname === ACCOUNT_PATH + "/";
+const isFilm = filmId && (path === filmPath || path === filmPath + "/");
+const isAccount = path === ACCOUNT_PATH || path === ACCOUNT_PATH + "/";
 
 const notFoundTitle = "404 — " + PAGE.notFound;
 
@@ -36,10 +38,27 @@ function initialPage(user) {
   return { title: notFoundTitle, content: NotFound() };
 }
 
+async function withSessions(moviesPromise) {
+  const [movies, sessions] = await Promise.all([
+    moviesPromise,
+    request("GET", "/api/sessions").catch(() => null),
+  ]);
+  const byMovie = sessions && Map.groupBy(sessions, (session) => session.movieId);
+
+  function addSessions(movie) {
+    // null означает ошибку загрузки, пустой массив — отсутствие сеансов.
+    if (!byMovie) {
+      return { ...movie, sessions: null };
+    }
+    return { ...movie, sessions: byMovie.get(movie.id) ?? [] };
+  }
+  return Array.isArray(movies) ? movies.map(addSessions) : addSessions(movies);
+}
+
 async function loadFilms(main) {
   let films;
   try {
-    films = await getMovies();
+    films = await withSessions(getMovies());
   } catch {
     if (main.isConnected) {
       main.outerHTML = Main({ status: MOVIES.error });
@@ -59,7 +78,7 @@ async function loadFilms(main) {
 async function loadFilm(main) {
   let movie;
   try {
-    movie = await getMovieById(filmId);
+    movie = await withSessions(getMovieById(filmId));
   } catch (error) {
     if (error.status !== 400 && error.status !== 404) {
       if (main.isConnected) {
@@ -95,12 +114,13 @@ function renderPage() {
     location.reload();
   });
 
+  const main = document.querySelector("main");
   if (isHome) {
-    loadFilms(document.querySelector("main"));
+    loadFilms(main);
   } else if (isFilm) {
-    loadFilm(document.querySelector("main"));
+    loadFilm(main);
   } else if (isAccount) {
-    loadSchedule(document.querySelector("main"));
+    loadSchedule(main);
   }
 }
 

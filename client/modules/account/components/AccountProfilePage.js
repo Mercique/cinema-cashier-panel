@@ -32,11 +32,11 @@ export function AccountProfilePage({ user }) {
           </div>
           <p role="alert" data-warning></p>
           <dialog aria-labelledby="session-title">
-            <form>
+            <form novalidate>
               <h3 id="session-title"></h3>
-              <label>Фильм и длительность<select name="movieId" required></select></label>
-              <label>Зал<select name="hallId" required></select></label>
-              <label>Начало сеанса<input type="datetime-local" name="startsAt" step="1" required></label>
+              <label>Фильм и длительность<select name="movieId"></select></label>
+              <label>Зал<select name="hallId"></select></label>
+              <label>Начало сеанса<input type="datetime-local" name="startsAt" step="1"></label>
               <p role="alert"></p>
               <div>
                 <button class="primary-button" type="submit">Сохранить</button>
@@ -45,11 +45,11 @@ export function AccountProfilePage({ user }) {
             </form>
           </dialog>
           <dialog data-booking-dialog aria-labelledby="booking-title">
-            <form>
+            <form novalidate>
               <h3 id="booking-title"></h3>
-              <label>ФИО зрителя<input name="fullName" maxlength="255" required></label>
-              <label>Билетов<input name="ticketCount" type="number" min="1" step="1" value="1" required></label>
-              <label>Сеанс<select name="sessionId" required></select></label>
+              <label>ФИО зрителя<input name="fullName"></label>
+              <label>Билетов<input name="ticketCount" type="number" value="1"></label>
+              <label>Сеанс<select name="sessionId"></select></label>
               <p role="alert"></p>
               <div>
                 <button class="primary-button" type="submit">Сохранить</button>

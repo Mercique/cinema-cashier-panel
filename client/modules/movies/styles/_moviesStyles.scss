@@ -89,6 +89,8 @@
   .movie-caption {
     position: absolute;
     inset: auto 0 0;
+    max-height: 100%;
+    overflow-y: auto;
     padding: 0.875rem;
     background: var(--primary);
     color: var(--on-primary);
@@ -96,7 +98,7 @@
     overflow-wrap: anywhere;
   }
 
-  &:any-link:not(:hover):not(:focus-visible) img:not(.poster-placeholder) + .movie-caption {
+  &:any-link:not(:hover, :focus-visible) .movie-poster + .movie-caption {
     transform: translateY(100%);
   }
 
@@ -121,6 +123,33 @@
     background: var(--on-primary);
   }
 }
+
+.movie-sessions {
+  margin-top: 1rem;
+  font-size: $small-font;
+
+  ul {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.125rem 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 22%, transparent);
+  }
+
+  time {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.movie-caption .movie-sessions { font-size: 0.75rem; }
 
 .movie-card-inactive {
   img {

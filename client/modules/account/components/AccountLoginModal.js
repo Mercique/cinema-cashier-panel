@@ -19,7 +19,6 @@ export function AccountLoginModal() {
             name="username"
             type="text"
             autocomplete="username"
-            required
             autofocus
           >
         </label>
@@ -30,7 +29,6 @@ export function AccountLoginModal() {
             name="password"
             type="password"
             autocomplete="current-password"
-            required
           >
         </label>
         <p class="login-error" hidden></p>

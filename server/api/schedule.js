@@ -10,9 +10,6 @@ export async function listSessions(req, res) {
 
 export async function listBookings(req, res) {
   const { id } = req.params;
-  if (!/^[1-9]\d{0,9}$/.test(id) || Number(id) > 2147483647) {
-    return res.status(400).json({ status: 400, code: "INVALID_ID", message: "Некорректный ID сеанса.", fields: [] });
-  }
   res.set("Cache-Control", "no-store");
   res.json(await getBookings(id));
 }
@@ -28,21 +25,6 @@ const errors = {
   BUSY: [503, "Расписание обновляется. Повторите попытку."],
 };
 
-function isValidStart(value) {
-  if (typeof value !== "string" || value.length !== 19 || value.startsWith("0")) {
-    return false;
-  }
-  const date = new Date(value + "Z");
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 19) === value;
-}
-
-function isValidSession(data) {
-  return data?.movieId != null
-    && data.hallId != null
-    && isValidStart(data.startsAt)
-    && !Object.hasOwn(data, "id");
-}
-
 export async function changeSession(req, res) {
   function fail(code) {
     const [status, message] = errors[code];
@@ -50,10 +32,7 @@ export async function changeSession(req, res) {
   }
 
   const { id } = req.params;
-  const data = req.method === "DELETE" ? null : req.body;
-  if (req.method !== "DELETE" && !isValidSession(data)) {
-    return fail("INVALID_SESSION");
-  }
+  const data = req.method === "DELETE" ? null : req.body ?? {};
 
   try {
     const result = await writeSession(id, data);
@@ -62,6 +41,9 @@ export async function changeSession(req, res) {
     }
     res.status(id ? 200 : 201).json(result);
   } catch (error) {
+    if (error.code === "ER_TRUNCATED_WRONG_VALUE" || error.errno === 1292) {
+      return fail("INVALID_SESSION");
+    }
     if (error.code === "ER_ROW_IS_REFERENCED_2") {
       return fail("LINKED_SESSION");
     }

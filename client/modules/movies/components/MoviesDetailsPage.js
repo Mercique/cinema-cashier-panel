@@ -1,6 +1,7 @@
 import { escapeHtml } from "../../../js/escapeHtml.js";
 import { MoviesPoster } from "./MoviesPoster.js";
 import { MoviesStatus } from "./MoviesStatus.js";
+import { MovieSessions } from "./MovieSessions.js";
 
 export function MoviesDetailsPage({ movie, status }) {
   if (!movie) {
@@ -28,6 +29,7 @@ export function MoviesDetailsPage({ movie, status }) {
         ${movie.producer ? `<div><strong>Продюсер</strong> ${escapeHtml(movie.producer)}</div>` : ""}
         ${movie.studio ? `<div><strong>Студия</strong> ${escapeHtml(movie.studio)}</div>` : ""}
         <p class="movie-description">${escapeHtml(movie.description)}</p>
+        ${MovieSessions(movie.sessions)}
       </div>
     </main>
   `;

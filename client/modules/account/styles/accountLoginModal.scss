@@ -23,8 +23,11 @@ html:has(.modal[open]) {
   form, label {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
     font-size: $small-font;
+  }
+
+  label {
+    gap: 0.5rem;
   }
 
   form {
@@ -59,17 +62,18 @@ html:has(.modal[open]) {
   }
 }
 
-.modal-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
+.modal-heading,
 .login-title {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.modal-heading {
+  justify-content: space-between;
+}
+
+.login-title {
 
   svg {
     flex: none;

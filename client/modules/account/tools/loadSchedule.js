@@ -1,70 +1,11 @@
 import { request } from "../../../js/api.js";
-import { escapeHtml } from "../../../js/escapeHtml.js";
 import { getMovies } from "../../movies/utils/moviesApi.js";
+import { HallsList } from "../components/HallsList.js";
+import { BookingsList } from "../components/BookingsList.js";
+import { SessionsList } from "../components/SessionsList.js";
+import { formatDuration } from "../utils/formatDuration.js";
 
-function hallItem(hall) {
-  return `<li>${escapeHtml(hall.name)} · Мест: ${escapeHtml(hall.capacity)}</li>`;
-}
-
-function bookingItem(booking) {
-  return `<li data-booking="${escapeHtml(booking.id)}">
-    <span>№${escapeHtml(booking.id)} · <span data-name>${escapeHtml(booking.fullName)}</span>
-      · Билетов: <span data-count>${escapeHtml(booking.ticketCount)}</span></span>
-    <div class="booking-actions">
-      <button data-change-booking aria-label="Изменить или перенести бронь" title="Изменить или перенести бронь">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M15 5l4 4M3 21l5-1L21 7a2.83 2.83 0 0 0-4-4L4 16z"/>
-        </svg>
-      </button>
-      <button data-remove-booking aria-label="Удалить бронь" title="Удалить бронь">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
-        </svg>
-      </button>
-    </div>
-  </li>`;
-}
-
-function formatDuration(minutes) {
-  return `${Math.floor(minutes / 60)} ч ${minutes % 60} мин`;
-}
-
-function sessionItem(session) {
-  const [date, time] = session.startsAt.split("T");
-  const day = date.split("-").reverse().join(".");
-  return `
-    <li data-id="${escapeHtml(session.id)}">
-      <time datetime="${escapeHtml(session.startsAt)}">${escapeHtml(day)} ${escapeHtml(time.slice(0, 5))}</time>
-      <strong>${escapeHtml(session.movieTitle)}</strong>
-      <span>${formatDuration(session.durationMin)}</span>
-      <span>Зал «${escapeHtml(session.hallName)}»</span>
-      <div class="session-actions">
-        <button data-edit aria-label="Изменить сеанс" title="Изменить сеанс">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 5l4 4M3 21l5-1L21 7a2.83 2.83 0 0 0-4-4L4 16z"/>
-          </svg>
-        </button>
-        <button data-delete aria-label="Удалить сеанс" title="Удалить сеанс">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
-          </svg>
-        </button>
-      </div>
-      <p role="alert" data-session-error></p>
-      <details data-bookings>
-        <summary>Брони</summary>
-        <button class="primary-button" data-new-booking aria-label="Добавить бронь" title="Добавить бронь">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div aria-live="polite"></div>
-      </details>
-    </li>
-  `;
-}
-
-async function loadList(container, url, renderItem, empty, error) {
+async function loadList(container, url, render, error) {
   if (!container) {
     return;
   }
@@ -73,7 +14,7 @@ async function loadList(container, url, renderItem, empty, error) {
     if (!container.isConnected) {
       return;
     }
-    container.innerHTML = items.length ? `<ul>${items.map(renderItem).join("")}</ul>` : empty;
+    container.innerHTML = render(items);
     return items;
   } catch {
     if (container.isConnected) {
@@ -114,8 +55,8 @@ export async function loadSchedule(main) {
     const id = target.closest("[data-id]").dataset.id;
     container.setAttribute("aria-busy", "true");
     container.textContent = "Загрузка броней…";
-    await loadList(container, `${url}/${id}/bookings`, bookingItem,
-      "Броней нет.", "Не удалось загрузить брони. Закройте и откройте список снова.");
+    await loadList(container, `${url}/${id}/bookings`, BookingsList,
+      "Не удалось загрузить брони. Закройте и откройте список снова.");
     container.removeAttribute("aria-busy");
   }
   list.addEventListener("toggle", ({ target }) => {
@@ -123,9 +64,9 @@ export async function loadSchedule(main) {
       loadBookings(target);
     }
   }, true);
-  const refresh = () => loadList(list, url, sessionItem, "Сеансов нет.", "Не удалось загрузить сеансы.");
+  const refresh = () => loadList(list, url, SessionsList, "Не удалось загрузить сеансы.");
   const [halls, sessions, movies] = await Promise.all([
-    loadList(main.querySelector("[data-halls]"), "/api/halls", hallItem, "Залов нет.", "Не удалось загрузить залы."),
+    loadList(main.querySelector("[data-halls]"), "/api/halls", HallsList, "Не удалось загрузить залы."),
     refresh(),
     getMovies().catch(() => []),
   ]);
@@ -177,7 +118,21 @@ export async function loadSchedule(main) {
     bookingDialog.showModal();
   }
 
-  async function saveBooking(id, key, data) {
+  function refreshBookings(sourceId, destinationId) {
+    for (const details of list.querySelectorAll("[data-bookings]")) {
+      const id = details.closest("[data-id]").dataset.id;
+      if (id !== sourceId && id !== destinationId) {
+        continue;
+      }
+      if (details.open) {
+        loadBookings(details);
+      } else if (id === destinationId) {
+        details.open = true;
+      }
+    }
+  }
+
+  async function saveBooking(id, bookingId, data) {
     if (busy) return;
     busy = true;
     clearSessionErrors();
@@ -185,15 +140,14 @@ export async function loadSchedule(main) {
     message.textContent = "";
     try {
       const path = `${url}/${id}/bookings`;
-      await request(!data ? "DELETE" : key ? "PUT" : "POST", key ? `${path}/${key}` : path, data);
-      bookingDialog.close();
-      for (const details of list.querySelectorAll("[data-bookings]")) {
-        const current = details.closest("[data-id]").dataset.id;
-        if (current === id || current === data?.sessionId) {
-          if (details.open) loadBookings(details);
-          else if (current === data?.sessionId) details.open = true;
-        }
+      const bookingUrl = bookingId ? `${path}/${bookingId}` : path;
+      let method = "DELETE";
+      if (data) {
+        method = bookingId ? "PUT" : "POST";
       }
+      await request(method, bookingUrl, data);
+      bookingDialog.close();
+      refreshBookings(id, data?.sessionId);
     } catch (reason) {
       message.textContent = reason.status ? reason.message : "Не удалось связаться с сервером.";
     } finally {
@@ -201,12 +155,15 @@ export async function loadSchedule(main) {
     }
   }
 
-  bookingForm.querySelector("[data-cancel]").onclick = () => {
-    if (!busy) bookingDialog.close();
-  };
-  bookingDialog.oncancel = (event) => {
-    if (busy) event.preventDefault();
-  };
+  for (const modal of [dialog, bookingDialog]) {
+    modal.querySelector("[data-cancel]").onclick = () => {
+      if (!busy) modal.close();
+    };
+    modal.oncancel = (event) => {
+      if (busy) event.preventDefault();
+    };
+  }
+
   bookingForm.onsubmit = (event) => {
     event.preventDefault();
     saveBooking(sourceId, bookingId, {
@@ -234,7 +191,7 @@ export async function loadSchedule(main) {
     dialog.showModal();
   }
 
-  async function save(method, id, data) {
+  async function saveSession(method, id, data) {
     if (busy) {
       return;
     }
@@ -254,23 +211,13 @@ export async function loadSchedule(main) {
   }
 
   add.onclick = () => openForm();
-  form.querySelector("[data-cancel]").onclick = () => {
-    if (!busy) {
-      dialog.close();
-    }
-  };
-  dialog.oncancel = (event) => {
-    if (busy) {
-      event.preventDefault();
-    }
-  };
   form.onsubmit = (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     if (data.startsAt.length === 16) {
       data.startsAt += ":00";
     }
-    save(editing ? "PUT" : "POST", editing, data);
+    saveSession(editing ? "PUT" : "POST", editing, data);
   };
   list.onclick = (event) => {
     const id = event.target.closest("[data-id]")?.dataset.id;
@@ -290,7 +237,7 @@ export async function loadSchedule(main) {
       openForm(session);
     }
     if (event.target.matches("[data-delete]") && confirm(`Удалить сеанс №${id} «${session.movieTitle}»?`)) {
-      save("DELETE", id);
+      saveSession("DELETE", id);
     }
   };
 }
