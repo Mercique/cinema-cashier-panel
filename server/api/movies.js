@@ -1,99 +1,40 @@
-// Пока нет БД, беру фильмы из этого массива
-export const movies = [
-  {
-    id: "1",
-    title: "Дюна",
-    description: "Дом Атрейдесов получает во владение пустынную планету Арракис, единственный источник пряности во Вселенной. Юного Пола ждёт встреча с людьми, которых он видел во снах.",
-    genre: "Фантастика",
-    format: "3D",
-    poster: "/assets/posters/dune.jpg",
-  },
-  {
-    id: "2",
-    title: "Тайна Коко",
-    description: "Мигель мечтает стать музыкантом, хотя в его семье музыка под запретом. В День мёртвых он попадает в мир предков и узнаёт, откуда взялся этот запрет.",
-    genre: "Мультфильм",
-    format: "3D",
-    poster: "/assets/posters/coco.jpg",
-  },
-  {
-    id: "3",
-    title: "Начало",
-    description: "Дом Кобб крадёт секреты, проникая в чужие сны. Чтобы вернуться домой к детям, ему предстоит подбросить человеку идею так, чтобы тот счёл её своей.",
-    genre: "Триллер",
-    format: "2D",
-    poster: "/assets/posters/inception.jpg",
-  },
-  {
-    id: "4",
-    title: "Барби",
-    description: "Однажды Барби просыпается и обнаруживает, что её пятки касаются пола. За ответами она отправляется в реальный мир, а следом за ней увязывается Кен.",
-    genre: "Комедия",
-    format: "2D",
-    poster: "/assets/posters/barbie.jpg",
-  },
-  {
-    id: "5",
-    title: "Бэтмен",
-    description: "Загадочник убивает влиятельных жителей Готэма и на каждом месте преступления оставляет послание Бэтмену. Улики ведут к тайнам семьи Уэйнов.",
-    genre: "Детектив",
-    format: "2D",
-    poster: "/assets/posters/batman.jpg",
-  },
-  {
-    id: "6",
-    title: "Интерстеллар",
-    description: "Пока на Земле гибнут урожаи, бывший пилот Купер отправляется на поиски нового дома для человечества. На одной из далёких планет каждый час стоит ему семи лет жизни его детей на Земле.",
-    genre: "Фантастика",
-    format: "2D",
-    poster: "/assets/posters/interstellar.jpg",
-  },
-  {
-    id: "7",
-    title: "Аватар",
-    description: "Бывший морпех Джейк Салли управляет телом аватара, чтобы войти в доверие к народу на’ви. Чем ближе он узнаёт жителей Пандоры, тем труднее ему выполнять приказы.",
-    genre: "Фантастика",
-    format: "3D",
-    poster: "/assets/posters/avatar.jpg",
-  },
-  {
-    id: "8",
-    title: "Ла-Ла Ленд",
-    description: "Начинающая актриса Миа и джазовый пианист Себастьян влюбляются друг в друга в Лос-Анджелесе. Первые успехи в карьере ставят под вопрос их совместные планы.",
-    genre: "Мюзикл",
-    format: "2D",
-    poster: "/assets/posters/lalaland.jpg",
-  },
-  {
-    id: "9",
-    title: "Безумный Макс: Дорога ярости",
-    description: "Фуриоса угоняет боевую фуру, чтобы вывезти из Цитадели жён Несмертного Джо. В погоне через пустыню её неожиданным союзником становится Макс.",
-    genre: "Боевик",
-    format: "3D",
-    poster: "/assets/posters/mad-max.jpg",
-  },
-  {
-    id: "10",
-    title: "Душа",
-    description: "Учитель музыки Джо Гарднер наконец получает шанс сыграть с известной джазовой группой, но по дороге домой проваливается в люк. Теперь ему нужно успеть вернуться в своё тело до концерта.",
-    genre: "Мультфильм",
-    format: "3D",
-    poster: "/assets/posters/soul.jpg",
-  },
-  {
-    id: "11",
-    title: "Оппенгеймер",
-    description: "Физик Роберт Оппенгеймер возглавляет секретную лабораторию в Лос-Аламосе. После создания первой атомной бомбы он пытается повлиять на судьбу ядерного оружия.",
-    genre: "Драма",
-    format: "2D",
-    poster: "/assets/posters/oppenheimer.jpg",
-  },
-  {
-    id: "12",
-    title: "Рататуй",
-    description: "Крыс Реми мечтает стать шеф-поваром. На кухне парижского ресторана он обнаруживает, что может управлять движениями юного Лингвини, дёргая его за волосы.",
-    genre: "Мультфильм",
-    format: "2D",
-    poster: "/assets/posters/ratatouille.jpg",
-  },
-];
+import { getMovies, getMovieById } from "../sqlRequests/moviesRequests.js";
+import { ERRORS } from "../constants/index.js";
+
+function toMovie(row) {
+  return {
+    id: String(row.Movie_id),
+    isActive: row.is_active === 1,
+    title: row.name,
+    description: row.description,
+    genre: row.genre,
+    format: row.format,
+    poster: "/assets/posters/" + row.img_path,
+  };
+}
+
+export function isMovieId(id) {
+  return /^[1-9]\d*$/.test(id) && Number(id) <= 2147483647;
+}
+
+export async function listMovies(req, res) {
+  const movies = await getMovies();
+  res.json(movies.map(toMovie));
+}
+
+export async function showMovie(req, res) {
+  const { id } = req.params;
+  if (!isMovieId(id)) {
+    return res.status(400).json({
+      status: 400, code: "INVALID_MOVIE_ID", message: ERRORS.invalidMovieId, fields: ["id"],
+    });
+  }
+
+  const movie = await getMovieById(Number(id));
+  if (!movie) {
+    return res.status(404).json({
+      status: 404, code: "MOVIE_NOT_FOUND", message: ERRORS.movieNotFound, fields: [],
+    });
+  }
+  res.json(toMovie(movie));
+}

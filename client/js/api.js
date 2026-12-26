@@ -6,15 +6,13 @@ export async function request(method, url, data) {
   }
 
   const response = await fetch(url, options);
-  const text = await response.text();
-  const isJson = response.headers.get("content-type")?.includes("application/json");
-  const result = text && isJson ? JSON.parse(text) : text || null;
+  const result = await response.json();
 
   if (!response.ok) {
-    const error = new Error(result?.message || "Ошибка HTTP " + response.status);
+    const error = new Error(result.message || "Ошибка HTTP " + response.status);
     error.status = response.status;
-    error.code = result?.code;
-    error.fields = Array.isArray(result?.fields) ? result.fields : [];
+    error.code = result.code;
+    error.fields = result.fields || [];
     throw error;
   }
 

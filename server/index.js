@@ -1,38 +1,50 @@
-import { existsSync } from "node:fs";
 import path from "node:path";
 import express from "express";
 import { compileAsync } from "sass";
 import { FILMS_PATH, ACCOUNT_PATH } from "../client/js/routes.js";
-import { movies } from "./api/movies.js";
+import { isMovieId, listMovies, showMovie } from "./api/movies.js";
+import { getMovieById } from "./sqlRequests/moviesRequests.js";
 import { login } from "./api/account.js";
-import { DEFAULT_PORT, MAX_PORT, API_PATH, MOVIES_PATH, ERRORS } from "./constants/index.js";
-
-const envFile = path.join(import.meta.dirname, ".env");
-if (existsSync(envFile)) {
-  process.loadEnvFile(envFile);
-}
+import { DEFAULT_PORT, API_PATH, MOVIES_PATH, ERRORS } from "./constants/index.js";
 
 const port = Number(process.env.PORT || DEFAULT_PORT);
-if (!Number.isInteger(port) || port < 1 || port > MAX_PORT) {
-  throw new Error(ERRORS.invalidPort);
-}
 
 const app = express();
 const clientDir = path.join(import.meta.dirname, "../client");
 const publicDir = path.join(clientDir, "public");
 const homePage = path.join(publicDir, "index.html");
 
-app.get(MOVIES_PATH, (req, res) => {
-  return res.json(movies);
-});
+function isDatabaseUnavailable(error) {
+  return [
+    "ECONNREFUSED", "ECONNRESET", "ETIMEDOUT", "EPIPE", "ENOTFOUND",
+    "EAI_AGAIN", "EHOSTUNREACH", "ENETUNREACH", "PROTOCOL_CONNECTION_LOST",
+    "ER_CON_COUNT_ERROR", "ER_SERVER_SHUTDOWN",
+  ].includes(error.code);
+}
+
+app.get(MOVIES_PATH, listMovies);
+app.get(MOVIES_PATH + "/:id", showMovie);
 app.post(API_PATH + ACCOUNT_PATH, express.json(), login);
 app.use(API_PATH, (req, res) => {
-  res.status(404).json({ status: 404, code: "NOT_FOUND", message: ERRORS.route, fields: [] });
+  res.status(404).json({ 
+    status: 404, 
+    code: "NOT_FOUND", 
+    message: ERRORS.route, 
+    fields: [] 
+  });
 });
 
 app.use(API_PATH, (error, req, res, next) => {
   if (res.headersSent) {
     return next(error);
+  }
+  if (isDatabaseUnavailable(error)) {
+    return res.status(503).json({
+      status: 503, 
+      code: "DATABASE_UNAVAILABLE", 
+      message: ERRORS.database, 
+      fields: [],
+    });
   }
   const status = error.status || 500;
   const invalidRequest = status < 500;
@@ -59,11 +71,14 @@ app.get("/style.css", async (req, res) => {
 app.get(ACCOUNT_PATH, (req, res) => {
   return res.sendFile(homePage);
 });
-app.get(FILMS_PATH + "/:id", (req, res) => {
-  const exists = movies.some(({ id }) => {
-    return id === req.params.id;
-  });
-  res.status(exists ? 200 : 404).sendFile(homePage);
+app.get(FILMS_PATH + "/:id", async (req, res) => {
+  const { id } = req.params;
+  if (!isMovieId(id)) {
+    return res.status(404).sendFile(homePage);
+  }
+
+  const movie = await getMovieById(Number(id));
+  res.status(movie ? 200 : 404).sendFile(homePage);
 });
 
 app.use((req, res) => {
@@ -78,11 +93,14 @@ app.use((error, req, res, next) => {
   if (res.headersSent) {
     return next(error);
   }
+  if (isDatabaseUnavailable(error)) {
+    return res.status(503).type("text").send(ERRORS.database);
+  }
   console.error(error);
   res.status(error.status || 500).type("text").send(ERRORS.file);
 });
 
-app.listen(port, (error) => {
+const server = app.listen(port, (error) => {
   if (error) {
     console.error(error.code === "EADDRINUSE" ? "Порт " + port + " уже занят" : error.message);
     process.exitCode = 1;
@@ -90,3 +108,10 @@ app.listen(port, (error) => {
   }
   console.log("Сервер запущен на http://localhost:" + port);
 });
+
+function shutdown() {
+  server.close();
+}
+
+process.once("SIGINT", shutdown);
+process.once("SIGTERM", shutdown);

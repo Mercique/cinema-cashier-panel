@@ -1,10 +1,10 @@
 import { request } from "../../../js/api.js";
 import { MOVIES } from "../constants/moviesConstants.js";
 
-export async function moviesApi() {
-  const films = await request("GET", MOVIES.url);
-  if (!Array.isArray(films)) {
-    throw new Error(MOVIES.error);
-  }
-  return films;
+export function getMovies() {
+  return request("GET", MOVIES.url);
+}
+
+export function getMovieById(id) {
+  return request("GET", MOVIES.url + "/" + encodeURIComponent(id));
 }
