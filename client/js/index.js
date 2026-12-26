@@ -86,7 +86,7 @@ function renderPage() {
 
   const page = initialPage(user);
   document.title = isHome || isFilm ? PAGE.name : page.title + " | " + PAGE.name;
-  document.body.innerHTML = App(page);
+  document.body.innerHTML = App({ ...page, isAccount });
   setupTheme();
   accountLoginSetup(user, () => {
     if (isAccount) {

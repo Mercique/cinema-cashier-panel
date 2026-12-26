@@ -2,7 +2,9 @@ import { PAGE, LOGIN } from "../../js/constants.js";
 import { ACCOUNT_PATH } from "../../js/routes.js";
 import { AccountUserIcon } from "../../modules/account/index.js";
 
-export function Header() {
+export function Header({ isAccount } = {}) {
+  const accountTag = isAccount ? "button" : "a";
+
   return `
     <header class="header">
       <a class="brand" href="/" title="${PAGE.home}">
@@ -10,19 +12,19 @@ export function Header() {
         <span class="app-name" id="app-name">${PAGE.name}</span>
       </a>
       <div class="header-actions">
-        <span class="user-role" id="user-role" hidden></span>
         <button id="login-button" class="primary-button" type="button">
           ${AccountUserIcon()} ${LOGIN.button}
         </button>
-        <a
+        <${accountTag}
           id="account-button"
           class="primary-button"
-          href="${ACCOUNT_PATH}"
+          ${isAccount ? 'type="button" disabled' : `href="${ACCOUNT_PATH}"`}
           hidden
           title="${LOGIN.title}"
         >
           ${AccountUserIcon()}
-        </a>
+          <span class="user-role" id="user-role" hidden></span>
+        </${accountTag}>
         <button
           id="logout-button"
           class="primary-button"

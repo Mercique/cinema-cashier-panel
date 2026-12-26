@@ -1,9 +1,6 @@
-const users = [
-  { username: "cashier", password: "cashier123", role: "Кассир" },
-  { username: "visitor", password: "visitor123", role: "Посетитель" },
-];
+import { getUserByCredentials } from "../sqlRequests/accountRequests.js";
 
-export function login(req, res) {
+export async function login(req, res) {
   const { username, password } = req.body ?? {};
   const fields = [];
   if (typeof username !== "string" || !username.trim()) {
@@ -24,9 +21,7 @@ export function login(req, res) {
     });
   }
 
-  const user = users.find((item) => {
-    return item.username === username.trim() && item.password === password;
-  });
+  const user = await getUserByCredentials(username.trim(), password);
   if (!user) {
     return res.status(401).json({
       status: 401,

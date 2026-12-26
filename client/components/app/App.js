@@ -3,9 +3,9 @@ import { Breadcrumbs } from "../breadcrumbs/Breadcrumbs.js";
 import { Footer } from "../footer/Footer.js";
 import { AccountLoginModal } from "../../modules/account/index.js";
 
-export function App({ title, content }) {
+export function App({ title, content, isAccount }) {
   return `
-    ${Header()}
+    ${Header({ isAccount })}
     ${title ? Breadcrumbs({ title }) : ""}
     ${content}
     ${Footer()}
