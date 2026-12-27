@@ -2,9 +2,8 @@ import { FILMS_PATH } from "../../../js/routes.js";
 import { escapeHtml } from "../../../js/escapeHtml.js";
 import { MOVIES } from "../constants/moviesConstants.js";
 import { MoviesPoster } from "./MoviesPoster.js";
-import { MovieSessions } from "./MovieSessions.js";
 
-export function MoviesItem({ id, title, poster, format, genre, isActive, sessions }) {
+export function MoviesItem({ id, title, poster, format, genre, isActive }) {
   if (!isActive) {
     return `
       <article class="movie-card movie-card-inactive">
@@ -12,7 +11,6 @@ export function MoviesItem({ id, title, poster, format, genre, isActive, session
         <div class="movie-caption">
           <h2 class="movie-card-title">${escapeHtml(title)}</h2>
           <p>${MOVIES.inactive}</p>
-          ${MovieSessions(sessions)}
         </div>
       </article>
     `;
@@ -27,7 +25,6 @@ export function MoviesItem({ id, title, poster, format, genre, isActive, session
           <strong class="movie-format">${escapeHtml(format)}</strong>
           <span class="movie-genre">${escapeHtml(genre)}</span>
         </p>
-        ${MovieSessions(sessions)}
       </div>
     </a>
   `;

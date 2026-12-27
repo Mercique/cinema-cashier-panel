@@ -11,13 +11,13 @@ function sessionItem(session) {
       <span>${formatDuration(session.durationMin)}</span>
       <span>Зал «${escapeHtml(session.hallName)}»</span>
       <div class="session-actions">
-        <button data-edit aria-label="Изменить сеанс" title="Изменить сеанс">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+        <button type="button" data-edit title="Изменить сеанс">
+          <svg viewBox="0 0 24 24">
             <path d="M15 5l4 4M3 21l5-1L21 7a2.83 2.83 0 0 0-4-4L4 16z"/>
           </svg>
         </button>
-        <button data-delete aria-label="Удалить сеанс" title="Удалить сеанс">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+        <button type="button" data-delete title="Удалить сеанс">
+          <svg viewBox="0 0 24 24">
             <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
           </svg>
         </button>
@@ -25,12 +25,12 @@ function sessionItem(session) {
       <p role="alert" data-session-error></p>
       <details data-bookings>
         <summary>Брони</summary>
-        <button class="primary-button" data-new-booking aria-label="Добавить бронь" title="Добавить бронь">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <button class="primary-button" type="button" data-new-booking title="Добавить бронь">
+          <svg width="20" height="20" viewBox="0 0 24 24">
             <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         </button>
-        <div aria-live="polite"></div>
+        <div></div>
       </details>
     </li>
   `;

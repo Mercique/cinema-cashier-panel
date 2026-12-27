@@ -41,14 +41,13 @@ async function checkSession(db, id, { movieId, hallId, startsAt }) {
 
   const durationSeconds = (check.durationMin + BREAK_MINUTES) * 60;
   const [conflicts] = await db.execute(conflictQuery, [
-    hallId, id ?? 0, startsAt, durationSeconds, startsAt, BREAK_MINUTES,
+    hallId, id || 0, startsAt, durationSeconds, startsAt, BREAK_MINUTES,
   ]);
   return conflicts.length ? "SESSION_CONFLICT" : null;
 }
 
 export function withScheduleLock(action) {
   return withConnection(async (db) => {
-    // Блокировка действует до закрытия соединения и защищает проверку от параллельной записи.
     const [[lock]] = await db.execute(lockQuery);
     if (!lock.acquired) {
       return { error: "BUSY" };

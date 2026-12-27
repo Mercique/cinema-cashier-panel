@@ -19,19 +19,19 @@ export function AccountProfilePage({ user }) {
       ${showSchedule ? `
         <section class="schedule">
           <h2>Залы</h2>
-          <div data-halls aria-live="polite">Загрузка залов…</div>
+          <div data-halls>Загрузка залов…</div>
         </section>
         <section class="schedule">
           <div class="schedule-heading">
             <h2>Расписание сеансов</h2>
-            <button class="primary-button" data-add disabled aria-label="Добавить сеанс" title="Добавить сеанс">
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <button class="primary-button" type="button" data-add disabled title="Добавить сеанс">
+              <svg width="20" height="20" viewBox="0 0 24 24">
                 <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
               </svg>
             </button>
           </div>
           <p role="alert" data-warning></p>
-          <dialog aria-labelledby="session-title">
+          <dialog>
             <form novalidate>
               <h3 id="session-title"></h3>
               <label>Фильм и длительность<select name="movieId"></select></label>
@@ -44,7 +44,7 @@ export function AccountProfilePage({ user }) {
               </div>
             </form>
           </dialog>
-          <dialog data-booking-dialog aria-labelledby="booking-title">
+          <dialog data-booking-dialog>
             <form novalidate>
               <h3 id="booking-title"></h3>
               <label>ФИО зрителя<input name="fullName"></label>
@@ -57,7 +57,7 @@ export function AccountProfilePage({ user }) {
               </div>
             </form>
           </dialog>
-          <div data-sessions aria-live="polite">Загрузка сеансов…</div>
+          <div data-sessions>Загрузка сеансов…</div>
         </section>
       ` : ""}
     </main>

@@ -27,38 +27,43 @@ const notFoundTitle = "404 — " + PAGE.notFound;
 
 function initialPage(user) {
   if (isHome) {
-    return { content: Main({ status: MOVIES.loading }) };
+    return { 
+      content: Main({ status: MOVIES.loading }) 
+    };
   }
   if (isAccount) {
-    return { title: LOGIN.title, content: AccountProfilePage({ user }) };
+    return { 
+      title:   LOGIN.title, 
+      content: AccountProfilePage({ user }) 
+    };
   }
   if (isFilm) {
-    return { title: "Фильм", content: MoviesDetailsPage({ status: MOVIES.loading }) };
+    return { 
+      title:   "Фильм", 
+      content: MoviesDetailsPage({ status: MOVIES.loading }) 
+    };
   }
-  return { title: notFoundTitle, content: NotFound() };
+  return { 
+    title:   notFoundTitle, 
+    content: NotFound() 
+  };
 }
 
-async function withSessions(moviesPromise) {
-  const [movies, sessions] = await Promise.all([
-    moviesPromise,
+async function getMovieWithSessions(id) {
+  const [movie, sessions] = await Promise.all([
+    getMovieById(id),
     request("GET", "/api/sessions").catch(() => null),
   ]);
-  const byMovie = sessions && Map.groupBy(sessions, (session) => session.movieId);
-
-  function addSessions(movie) {
-    // null означает ошибку загрузки, пустой массив — отсутствие сеансов.
-    if (!byMovie) {
-      return { ...movie, sessions: null };
-    }
-    return { ...movie, sessions: byMovie.get(movie.id) ?? [] };
-  }
-  return Array.isArray(movies) ? movies.map(addSessions) : addSessions(movies);
+  return { 
+    ...movie, 
+    sessions: sessions?.filter((session) => session.movieId === movie.id) || null 
+  };
 }
 
 async function loadFilms(main) {
   let films;
   try {
-    films = await withSessions(getMovies());
+    films = await getMovies();
   } catch {
     if (main.isConnected) {
       main.outerHTML = Main({ status: MOVIES.error });
@@ -78,7 +83,7 @@ async function loadFilms(main) {
 async function loadFilm(main) {
   let movie;
   try {
-    movie = await withSessions(getMovieById(filmId));
+    movie = await getMovieWithSessions(filmId);
   } catch (error) {
     if (error.status !== 400 && error.status !== 404) {
       if (main.isConnected) {

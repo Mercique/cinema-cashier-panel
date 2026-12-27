@@ -1,0 +1,3 @@
+client/js/constants.js
+client/modules/movies/constants/moviesConstants.js
+server/constants/index.js

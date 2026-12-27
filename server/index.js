@@ -38,10 +38,10 @@ app.delete(API_PATH + "/sessions/:id", changeSession);
 app.post(API_PATH + ACCOUNT_PATH, express.json(), login);
 app.use(API_PATH, (req, res) => {
   res.status(404).json({ 
-    status: 404, 
-    code: "NOT_FOUND", 
+    status:  404, 
+    code:    "NOT_FOUND", 
     message: ERRORS.route, 
-    fields: [] 
+    fields:  [] 
   });
 });
 
@@ -51,19 +51,19 @@ app.use(API_PATH, (error, req, res, next) => {
   }
   if (isDatabaseUnavailable(error)) {
     return res.status(503).json({
-      status: 503, 
-      code: "DATABASE_UNAVAILABLE", 
+      status:  503, 
+      code:    "DATABASE_UNAVAILABLE", 
       message: ERRORS.database, 
-      fields: [],
+      fields:  [],
     });
   }
   const status = error.status || 500;
   const invalidRequest = status < 500;
   res.status(status).json({
     status,
-    code: invalidRequest ? "INVALID_REQUEST" : "SERVER_ERROR",
+    code:    invalidRequest ? "INVALID_REQUEST" : "SERVER_ERROR",
     message: invalidRequest ? "Некорректный запрос." : "Ошибка сервера. Попробуйте позже.",
-    fields: [],
+    fields:  [],
   });
 });
 

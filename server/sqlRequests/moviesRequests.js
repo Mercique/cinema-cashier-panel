@@ -9,5 +9,5 @@ export function getMovies() {
 
 export async function getMovieById(id) {
   const movies = await executeQuery(movieByIdQuery, [id]);
-  return movies[0] ?? null;
+  return movies[0] || null;
 }

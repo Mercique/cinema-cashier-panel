@@ -1,15 +1,15 @@
 import { writeBooking, TICKET_LIMIT } from "../sqlRequests/bookingRequests.js";
 
 const errors = {
-  BUSY: [503, "Расписание обновляется. Повторите попытку."],
-  NOT_FOUND: [404, "Сеанс уже удалён. Обновите расписание."],
-  TICKET_LIMIT: [409, `На одно ФИО можно забронировать не более ${TICKET_LIMIT} билетов на сеанс.`],
+  BUSY:          [503, "Расписание обновляется. Повторите попытку."],
+  NOT_FOUND:     [404, "Сеанс уже удалён. Обновите расписание."],
+  TICKET_LIMIT:  [409, `На одно ФИО можно забронировать не более ${TICKET_LIMIT} билетов на сеанс.`],
   HALL_CAPACITY: [409, "На выбранном сеансе недостаточно свободных мест."],
 };
 
 export async function changeBooking(req, res) {
   const { id, bookingId } = req.params;
-  function fail(status, code, message) {
+  function failure(status, code, message) {
     return res.status(status).json({ status, code, message, fields: [] });
   }
 
@@ -17,9 +17,9 @@ export async function changeBooking(req, res) {
   if (req.method !== "DELETE") {
     const { fullName, ticketCount, sessionId = id } = req.body;
     data = {
-      fullName: fullName.trim().replace(/\s+/g, " "),
+      fullName:    fullName.trim().replace(/\s+/g, " "),
       ticketCount: Number(ticketCount),
-      sessionId: bookingId ? sessionId : id,
+      sessionId:   bookingId ? sessionId : id,
     };
   }
 
@@ -27,24 +27,24 @@ export async function changeBooking(req, res) {
     const result = await writeBooking(id, bookingId, data);
     if (result?.error) {
       const [status, message] = errors[result.error];
-      return fail(status, result.error, message);
+      return failure(status, result.error, message);
     }
     if (!result) {
-      return fail(409, "BOOKING_CONFLICT", "Проверьте, что бронь существует и выбран сеанс того же фильма.");
+      return failure(409, "BOOKING_CONFLICT", "Проверьте, что бронь существует и выбран сеанс того же фильма.");
     }
     res.status(result.created ? 201 : 200).json({ id: result.id });
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") {
-      return fail(409, "DUPLICATE_BOOKING", "На этом сеансе уже есть бронь на такое ФИО.");
+      return failure(409, "DUPLICATE_BOOKING", "На этом сеансе уже есть бронь на такое ФИО.");
     }
     if (error.code === "ER_NO_REFERENCED_ROW_2") {
-      return fail(404, "NOT_FOUND", "Сеанс уже удалён. Обновите расписание.");
+      return failure(404, "NOT_FOUND", "Сеанс уже удалён. Обновите расписание.");
     }
     if (error.errno === 3819 || error.code === "ER_DATA_TOO_LONG") {
-      return fail(400, "INVALID_BOOKING", "Проверьте ФИО и количество билетов.");
+      return failure(400, "INVALID_BOOKING", "Проверьте ФИО и количество билетов.");
     }
     if (error.code === "ER_WARN_DATA_OUT_OF_RANGE") {
-      return fail(400, "INVALID_COUNT", "Слишком много билетов.");
+      return failure(400, "INVALID_COUNT", "Слишком много билетов.");
     }
     throw error;
   }

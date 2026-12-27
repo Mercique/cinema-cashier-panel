@@ -7,9 +7,17 @@ export function MovieSessions(sessions = []) {
   const rows = sessions.map(({ startsAt, hallName }) => {
     const [date, time] = startsAt.split("T");
     const label = `${date.split("-").reverse().join(".")} · ${time.slice(0, 5)}`;
-    return `<li><time datetime="${escapeHtml(startsAt)}">${escapeHtml(label)}</time>
-      <span>${escapeHtml(hallName)} зал</span></li>`;
+    return `
+      <li>
+        <time datetime="${escapeHtml(startsAt)}">${escapeHtml(label)}</time>
+        <span>${escapeHtml(hallName)} зал</span>
+      </li>
+    `;
   });
-  return `<div class="movie-sessions"><strong>Сеансы</strong>
-    <ul>${rows.join("")}</ul></div>`;
+  return `
+    <div class="movie-sessions">
+      <strong>Сеансы</strong>
+      <ul>${rows.join("")}</ul>
+    </div>
+  `;
 }

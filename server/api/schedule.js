@@ -15,37 +15,37 @@ export async function listBookings(req, res) {
 }
 
 const errors = {
-  INVALID_SESSION: [400, "Проверьте фильм, зал, дату и время сеанса."],
-  INVALID_MOVIE: [400, "Выберите фильм в прокате с указанной длительностью."],
-  INVALID_HALL: [400, "Выберите существующий зал."],
-  HALL_CAPACITY: [409, "В выбранном зале меньше мест, чем уже забронировано на сеанс."],
-  NOT_FOUND: [404, "Сеанс уже удалён. Обновите расписание."],
+  INVALID_SESSION:  [400, "Проверьте фильм, зал, дату и время сеанса."],
+  INVALID_MOVIE:    [400, "Выберите фильм в прокате с указанной длительностью."],
+  INVALID_HALL:     [400, "Выберите существующий зал."],
+  HALL_CAPACITY:    [409, "В выбранном зале меньше мест, чем уже забронировано на сеанс."],
+  NOT_FOUND:        [404, "Сеанс уже удалён. Обновите расписание."],
   SESSION_CONFLICT: [409, `Зал занят. Между сеансами нужно оставить минимум ${BREAK_MINUTES} мин.`],
-  LINKED_SESSION: [409, "Изменение невозможно. С сеансом связаны другие записи."],
-  BUSY: [503, "Расписание обновляется. Повторите попытку."],
+  LINKED_SESSION:   [409, "Изменение невозможно. С сеансом связаны другие записи."],
+  BUSY:             [503, "Расписание обновляется. Повторите попытку."],
 };
 
 export async function changeSession(req, res) {
-  function fail(code) {
+  function failure(code) {
     const [status, message] = errors[code];
     return res.status(status).json({ status, code, message, fields: [] });
   }
 
   const { id } = req.params;
-  const data = req.method === "DELETE" ? null : req.body ?? {};
+  const data = req.method === "DELETE" ? null : req.body || {};
 
   try {
     const result = await writeSession(id, data);
     if (result.error) {
-      return fail(result.error);
+      return failure(result.error);
     }
     res.status(id ? 200 : 201).json(result);
   } catch (error) {
     if (error.code === "ER_TRUNCATED_WRONG_VALUE" || error.errno === 1292) {
-      return fail("INVALID_SESSION");
+      return failure("INVALID_SESSION");
     }
     if (error.code === "ER_ROW_IS_REFERENCED_2") {
-      return fail("LINKED_SESSION");
+      return failure("LINKED_SESSION");
     }
     throw error;
   }

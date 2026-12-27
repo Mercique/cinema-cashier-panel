@@ -16,7 +16,7 @@ export function writeBooking(id, bookingId, data) {
     }
 
     const { fullName, ticketCount, sessionId } = data;
-    const [[check]] = await db.execute(checkQuery, [fullName, bookingId ?? 0, sessionId]);
+    const [[check]] = await db.execute(checkQuery, [fullName, bookingId || 0, sessionId]);
     if (!check) {
       return { error: "NOT_FOUND" };
     }

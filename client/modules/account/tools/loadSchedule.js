@@ -53,11 +53,9 @@ export async function loadSchedule(main) {
     const container = previous.cloneNode(false);
     previous.replaceWith(container);
     const id = target.closest("[data-id]").dataset.id;
-    container.setAttribute("aria-busy", "true");
     container.textContent = "Загрузка броней…";
     await loadList(container, `${url}/${id}/bookings`, BookingsList,
       "Не удалось загрузить брони. Закройте и откройте список снова.");
-    container.removeAttribute("aria-busy");
   }
   list.addEventListener("toggle", ({ target }) => {
     if (target.matches("[data-bookings]") && target.open) {
@@ -74,7 +72,7 @@ export async function loadSchedule(main) {
     return;
   }
 
-  fillOptions(form, halls ?? [], movies);
+  fillOptions(form, halls || [], movies);
   add.disabled = !movieId.length || !hallId.length;
   if (add.disabled) {
     warning.textContent = "Для сохранения нужны доступные фильмы и залы.";
@@ -202,7 +200,7 @@ export async function loadSchedule(main) {
     try {
       await request(method, id ? `${url}/${id}` : url, data);
       dialog.close();
-      items = await refresh() ?? [];
+      items = (await refresh()) || [];
     } catch (reason) {
       message.textContent = reason.status ? reason.message : "Не удалось связаться с сервером.";
     } finally {

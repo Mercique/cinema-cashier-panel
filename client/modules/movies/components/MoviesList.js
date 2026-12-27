@@ -7,7 +7,7 @@ export function MoviesList({ films = [], status }) {
     return `
       <section class="movies">
         <h1 class="movies-title">${MOVIES.title}</h1>
-        ${MoviesStatus({ status: status ?? MOVIES.empty })}
+        ${MoviesStatus({ status: status || MOVIES.empty })}
       </section>
     `;
   }

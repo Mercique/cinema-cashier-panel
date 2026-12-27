@@ -24,7 +24,7 @@ export function accountLoginSetup(user, onLogout) {
   }
 
   role.hidden = !user;
-  role.textContent = user?.role ?? "";
+  role.textContent = user?.role || "";
   button.hidden = Boolean(user);
   logoutButton.hidden = !user;
   accountButton.hidden = !user;
