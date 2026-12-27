@@ -23,13 +23,12 @@ async function loadList(container, url, render, error) {
   }
 }
 
-function fillOptions(form, halls, movies) {
-  const { hallId, movieId } = form.elements;
+function fillOptions(hallId, movieId, halls, movies) {
   for (const hall of halls) {
     hallId.add(new Option(hall.name, hall.id));
   }
   for (const movie of movies) {
-    if (movie.isActive && movie.durationMin > 0) {
+    if (movie.durationMin > 0) {
       const label = `${movie.title} · ${formatDuration(movie.durationMin)}`;
       movieId.add(new Option(label, movie.id));
     }
@@ -37,73 +36,102 @@ function fillOptions(form, halls, movies) {
 }
 
 export async function loadSchedule(main) {
-  const list = main.querySelector("[data-sessions]");
+  const list = main.querySelector(".sessions");
   if (!list) {
     return;
   }
-  const add = main.querySelector("[data-add]");
-  const dialog = main.querySelector("dialog");
-  const form = dialog.querySelector("form");
-  const warning = main.querySelector("[data-warning]");
-  const error = form.querySelector("[role=alert]");
-  const { movieId, hallId, startsAt } = form.elements;
+  const add = main.querySelector(".add-session");
+  const dialog = main.querySelector(".session-dialog");
+  const form = dialog.querySelector(".schedule-form");
+  const warning = main.querySelector(".schedule-warning");
+  const error = form.querySelector(".form-error");
+  const movieId = form.querySelector("#movieId");
+  const hallId = form.querySelector("#hallId");
+  const startsAt = form.querySelector("#startsAt");
   const url = "/api/sessions";
+
   async function loadBookings(target) {
-    const previous = target.querySelector("div");
+    const previous = target.querySelector(".booking-list");
     const container = previous.cloneNode(false);
     previous.replaceWith(container);
-    const id = target.closest("[data-id]").dataset.id;
+    const id = target.closest(".session-item").id.slice("session-".length);
     container.textContent = "Загрузка броней…";
     await loadList(container, `${url}/${id}/bookings`, BookingsList,
-      "Не удалось загрузить брони. Закройте и откройте список снова.");
+      "Не удалось загрузить брони. Закройте и откройте список снова!");
   }
   list.addEventListener("toggle", ({ target }) => {
-    if (target.matches("[data-bookings]") && target.open) {
+    if (target.matches(".bookings") && target.open) {
       loadBookings(target);
     }
   }, true);
-  const refresh = () => loadList(list, url, SessionsList, "Не удалось загрузить сеансы.");
+
+  const refresh = () => loadList(list, url, SessionsList, "Не удалось загрузить сеансы!");
   const [halls, sessions, movies] = await Promise.all([
-    loadList(main.querySelector("[data-halls]"), "/api/halls", HallsList, "Не удалось загрузить залы."),
+    loadList(main.querySelector(".halls"), "/api/halls", HallsList, "Не удалось загрузить залы!"),
     refresh(),
-    getMovies().catch(() => []),
+    getMovies().catch(() => null),
   ]);
   if (!main.isConnected || !sessions) {
     return;
   }
 
-  fillOptions(form, halls || [], movies);
+  fillOptions(hallId, movieId, halls || [], movies || []);
   add.disabled = !movieId.length || !hallId.length;
-  if (add.disabled) {
-    warning.textContent = "Для сохранения нужны доступные фильмы и залы.";
-  }
+  warning.textContent = add.disabled ? "Для сохранения нужны фильмы с указанной длительностью и залы!" : "";
 
   let items = sessions;
   let editing;
   let busy = false;
 
-  const bookingDialog = main.querySelector("[data-booking-dialog]");
-  const bookingForm = bookingDialog.querySelector("form");
-  const bookingError = bookingForm.querySelector("[role=alert]");
-  const { fullName, ticketCount, sessionId } = bookingForm.elements;
+  const bookingDialog = main.querySelector(".booking-dialog");
+  const bookingForm = bookingDialog.querySelector(".schedule-form");
+  const bookingError = bookingForm.querySelector(".form-error");
+  const availability = bookingForm.querySelector(".booking-availability");
+  const fullName = bookingForm.querySelector("#fullName");
+  const ticketCount = bookingForm.querySelector("#ticketCount");
+  const sessionId = bookingForm.querySelector("#sessionId");
   let sourceId;
   let bookingId;
+  let availabilityRequest = 0;
+
+  async function updateAvailability() {
+    const current = ++availabilityRequest;
+    availability.textContent = "Проверяем свободные места…";
+    try {
+      const sessions = await request("GET", url);
+      if (current !== availabilityRequest) {
+        return;
+      }
+      const session = sessions.find((item) => item.id === sessionId.value);
+      availability.textContent = session
+        ? `Свободно ${Math.max(0, session.capacity - session.booked)} из ${session.capacity} мест`
+        : "Сеанс больше недоступен";
+    } catch {
+      if (current === availabilityRequest) {
+        availability.textContent = "Не удалось узнать количество свободных мест";
+      }
+    }
+  }
+
+  sessionId.onchange = updateAvailability;
 
   function clearSessionErrors() {
-    const previous = list.querySelector("[data-session-error]:not(:empty)");
-    if (previous) previous.textContent = "";
+    const previous = list.querySelector(".session-error:not(:empty)");
+    if (previous) {
+      previous.textContent = "";
+    }
   }
 
   function openBooking(session, row) {
     sourceId = session.id;
-    bookingId = row?.dataset.booking;
+    bookingId = row?.id.slice("booking-".length);
     bookingForm.reset();
     bookingError.textContent = "";
     clearSessionErrors();
-    bookingForm.querySelector("h3").textContent = row ? `Бронь №${bookingId}` : "Новая бронь";
+    bookingForm.querySelector("#booking-title").textContent = row ? `Бронь №${bookingId}` : "Новая бронь";
     if (row) {
-      fullName.value = row.querySelector("[data-name]").textContent;
-      ticketCount.value = row.querySelector("[data-count]").textContent;
+      fullName.value = row.querySelector(".booking-name").textContent;
+      ticketCount.value = row.querySelector(".booking-count").textContent;
     }
     sessionId.replaceChildren();
     for (const item of items) {
@@ -113,12 +141,13 @@ export async function loadSchedule(main) {
       }
     }
     sessionId.value = sourceId;
+    updateAvailability();
     bookingDialog.showModal();
   }
 
   function refreshBookings(sourceId, destinationId) {
-    for (const details of list.querySelectorAll("[data-bookings]")) {
-      const id = details.closest("[data-id]").dataset.id;
+    for (const details of list.querySelectorAll(".bookings")) {
+      const id = details.closest(".session-item").id.slice("session-".length);
       if (id !== sourceId && id !== destinationId) {
         continue;
       }
@@ -131,10 +160,12 @@ export async function loadSchedule(main) {
   }
 
   async function saveBooking(id, bookingId, data) {
-    if (busy) return;
+    if (busy) {
+      return;
+    }
     busy = true;
     clearSessionErrors();
-    const message = bookingDialog.open ? bookingError : list.querySelector(`[data-id="${id}"] [data-session-error]`);
+    const message = bookingDialog.open ? bookingError : list.querySelector(`#session-${id} .session-error`);
     message.textContent = "";
     try {
       const path = `${url}/${id}/bookings`;
@@ -147,18 +178,26 @@ export async function loadSchedule(main) {
       bookingDialog.close();
       refreshBookings(id, data?.sessionId);
     } catch (reason) {
-      message.textContent = reason.status ? reason.message : "Не удалось связаться с сервером.";
+      message.textContent = reason.status ? reason.message : "Не удалось связаться с сервером!";
+      if (bookingDialog.open && reason.code === "HALL_CAPACITY") {
+        updateAvailability();
+      }
     } finally {
       busy = false;
     }
   }
 
   for (const modal of [dialog, bookingDialog]) {
-    modal.querySelector("[data-cancel]").onclick = () => {
-      if (!busy) modal.close();
+    modal.querySelector(".cancel-button").onclick = () => {
+      if (!busy) {
+        modal.close();
+      }
     };
+
     modal.oncancel = (event) => {
-      if (busy) event.preventDefault();
+      if (busy) {
+        event.preventDefault();
+      }
     };
   }
 
@@ -177,13 +216,13 @@ export async function loadSchedule(main) {
     form.reset();
     error.textContent = "";
     clearSessionErrors();
-    form.querySelector("h3").textContent = session ? `Сеанс №${editing}` : "Новый сеанс";
+    form.querySelector("#session-title").textContent = session ? `Сеанс №${editing}` : "Новый сеанс";
     if (session) {
       movieId.value = session.movieId;
       hallId.value = session.hallId;
       startsAt.value = session.startsAt;
       if (!movieId.value) {
-        error.textContent = "Фильм снят с проката. Выберите другой.";
+        error.textContent = "Выберите фильм с указанной длительностью!";
       }
     }
     dialog.showModal();
@@ -195,20 +234,21 @@ export async function loadSchedule(main) {
     }
     busy = true;
     clearSessionErrors();
-    const message = dialog.open ? error : list.querySelector(`[data-id="${id}"] [data-session-error]`);
+    const message = dialog.open ? error : list.querySelector(`#session-${id} .session-error`);
     message.textContent = "";
     try {
       await request(method, id ? `${url}/${id}` : url, data);
       dialog.close();
       items = (await refresh()) || [];
     } catch (reason) {
-      message.textContent = reason.status ? reason.message : "Не удалось связаться с сервером.";
+      message.textContent = reason.status ? reason.message : "Не удалось связаться с сервером!";
     } finally {
       busy = false;
     }
   }
 
   add.onclick = () => openForm();
+
   form.onsubmit = (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));
@@ -217,24 +257,26 @@ export async function loadSchedule(main) {
     }
     saveSession(editing ? "PUT" : "POST", editing, data);
   };
+
   list.onclick = (event) => {
-    const id = event.target.closest("[data-id]")?.dataset.id;
+    const id = event.target.closest(".session-item")?.id.slice("session-".length);
     const session = items.find((item) => item.id === id);
     if (!session || busy) {
       return;
     }
-    const row = event.target.closest("[data-booking]");
-    if (event.target.closest("[data-new-booking], [data-change-booking]")) {
+    const row = event.target.closest(".booking-item");
+    if (event.target.closest(".new-booking, .change-booking")) {
       openBooking(session, row);
     }
-    if (event.target.matches("[data-remove-booking]")
-      && confirm(`Удалить бронь №${row.dataset.booking} на имя «${row.querySelector("[data-name]").textContent}»?`)) {
-      saveBooking(id, row.dataset.booking);
+    const rowId = row?.id.slice("booking-".length);
+    if (event.target.matches(".remove-booking")
+      && confirm(`Удалить бронь №${rowId} на имя «${row.querySelector(".booking-name").textContent}»?`)) {
+      saveBooking(id, rowId);
     }
-    if (event.target.matches("[data-edit]")) {
+    if (event.target.matches(".edit-session")) {
       openForm(session);
     }
-    if (event.target.matches("[data-delete]") && confirm(`Удалить сеанс №${id} «${session.movieTitle}»?`)) {
+    if (event.target.matches(".delete-session") && confirm(`Удалить сеанс №${id} «${session.movieTitle}»?`)) {
       saveSession("DELETE", id);
     }
   };

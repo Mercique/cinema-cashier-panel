@@ -9,10 +9,12 @@ export function accountLoginSetup(user, onLogout) {
   const logoutButton = document.getElementById("logout-button");
   const modal = document.getElementById("login-modal");
 
-  const form = modal.querySelector("form");
-  const submit = form.querySelector('[type="submit"]');
+  const form = modal.querySelector(".login-form");
+  const submit = form.querySelector(".primary-button");
   const error = form.querySelector(".login-error");
-  const inputs = form.querySelectorAll("input");
+  const username = form.querySelector(".login-username");
+  const password = form.querySelector(".login-password");
+  const inputs = [username, password];
   const role = document.getElementById("user-role");
 
   function clearError() {
@@ -37,7 +39,6 @@ export function accountLoginSetup(user, onLogout) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const { username, password } = form.elements;
     submit.disabled = true;
     clearError();
     try {

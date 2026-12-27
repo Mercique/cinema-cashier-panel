@@ -62,7 +62,7 @@ app.use(API_PATH, (error, req, res, next) => {
   res.status(status).json({
     status,
     code:    invalidRequest ? "INVALID_REQUEST" : "SERVER_ERROR",
-    message: invalidRequest ? "Некорректный запрос." : "Ошибка сервера. Попробуйте позже.",
+    message: invalidRequest ? "Некорректный запрос!" : "Ошибка сервера. Попробуйте позже!",
     fields:  [],
   });
 });

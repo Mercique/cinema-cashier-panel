@@ -3,9 +3,9 @@ export const API_PATH = "/api";
 export const MOVIES_PATH = API_PATH + "/movies";
 
 export const ERRORS = {
-  movieNotFound: "Фильм не найден.",
-  database:      "База данных временно недоступна.",
-  route:         "Маршрут не найден",
-  page:          "Страница не найдена",
-  file:          "Не удалось прочитать файл",
+  movieNotFound: "Фильм не найден!",
+  database:      "База данных временно недоступна!",
+  route:         "Маршрут не найден!",
+  page:          "Страница не найдена!",
+  file:          "Не удалось прочитать файл!",
 };

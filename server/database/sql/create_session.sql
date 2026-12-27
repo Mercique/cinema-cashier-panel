@@ -1,2 +1,1 @@
-INSERT INTO sessions (M_id, H_id, `date`, `time`, coef)
-VALUES (?, ?, ?, ?, 0);
+INSERT INTO sessions (M_id, H_id, `date`, `time`, coef) VALUES (?, ?, ?, ?, 0);

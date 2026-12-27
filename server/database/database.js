@@ -21,6 +21,11 @@ export function readSql(filename) {
   return readFileSync(path.join(import.meta.dirname, "sql", filename), "utf8");
 }
 
+export function isValidId(id) {
+  return (typeof id === "string" || typeof id === "number") &&
+    /^[1-9]\d*$/.test(id) && Number.isSafeInteger(Number(id));
+}
+
 export async function withConnection(action) {
   const connection = await createConnection(settings);
   try {

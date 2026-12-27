@@ -119,7 +119,7 @@ function renderPage() {
     location.reload();
   });
 
-  const main = document.querySelector("main");
+  const main = document.querySelector(".home-page, .movie-status-page, .account-page");
   if (isHome) {
     loadFilms(main);
   } else if (isFilm) {

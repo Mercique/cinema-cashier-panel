@@ -19,7 +19,9 @@ export function moviesSearch(section) {
       const title = card.querySelector(".movie-card-title").textContent;
       const matches = title.toLowerCase().includes(query);
       card.hidden = !matches;
-      if (matches) found = true;
+      if (matches) {
+        found = true;
+      }
     }
     status.hidden = found;
   }

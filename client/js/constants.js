@@ -2,7 +2,7 @@ export const PAGE = {
   name:      "Кинокасса",
   startYear: 2026,
   home:      "На главную",
-  notFound:  "Страница не найдена",
+  notFound:  "Страница не найдена!",
   course:    "Технологии разработки веб-приложений",
 };
 
@@ -13,7 +13,7 @@ export const LOGIN = {
   password:    "Пароль",
   close:       "Закрыть окно входа",
   logout:      "Выйти",
-  unavailable: "Не удалось выполнить вход. Попробуйте ещё раз.",
+  unavailable: "Не удалось выполнить вход. Попробуйте ещё раз!",
   key:         "currentUser",
 };
 

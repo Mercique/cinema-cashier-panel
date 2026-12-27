@@ -1,5 +1,4 @@
-import { readSql } from "../database/database.js";
-import { withScheduleLock } from "./scheduleRequests.js";
+import { readSql, withConnection } from "../database/database.js";
 
 export const TICKET_LIMIT = 5;
 
@@ -9,7 +8,7 @@ const updateQuery = readSql("update_booking.sql");
 const deleteQuery = readSql("delete_booking.sql");
 
 export function writeBooking(id, bookingId, data) {
-  return withScheduleLock(async (db) => {
+  return withConnection(async (db) => {
     if (!data) {
       const [result] = await db.execute(deleteQuery, [bookingId, id]);
       return result.affectedRows ? { id: bookingId } : null;

@@ -1,30 +1,43 @@
-import { executeQuery, readSql, withConnection } from "../database/database.js";
+import { executeQuery, isValidId, readSql, withConnection } from "../database/database.js";
 
 export const BREAK_MINUTES = 15;
 
 const hallsQuery = readSql("get_halls.sql");
 const sessionsQuery = readSql("get_sessions.sql");
 const bookingsQuery = readSql("get_bookings.sql");
-const lockQuery = readSql("lock_schedule.sql");
 const checkQuery = readSql("check_session.sql");
 const conflictQuery = readSql("get_session_conflict.sql");
 const createQuery = readSql("create_session.sql");
 const updateQuery = readSql("update_session.sql");
 const deleteQuery = readSql("delete_session.sql");
 
-export function getHalls() {
-  return executeQuery(hallsQuery);
+export async function getHalls() {
+  const halls = await executeQuery(hallsQuery);
+  return halls.map((hall) => ({ ...hall, id: String(hall.id) }));
 }
 
-export function getSessions() {
-  return executeQuery(sessionsQuery);
+export async function getSessions() {
+  const sessions = await executeQuery(sessionsQuery);
+  return sessions.map((session) => ({
+    ...session,
+    id:      String(session.id),
+    movieId: String(session.movieId),
+    hallId:  String(session.hallId),
+  }));
 }
 
-export function getBookings(sessionId) {
-  return executeQuery(bookingsQuery, [sessionId]);
+export async function getBookings(sessionId) {
+  const bookings = await executeQuery(bookingsQuery, [sessionId]);
+  return bookings.map((booking) => ({ ...booking, id: String(booking.id) }));
 }
 
 async function checkSession(db, id, { movieId, hallId, startsAt }) {
+  if (!isValidId(movieId)) {
+    return "INVALID_MOVIE";
+  }
+  if (!isValidId(hallId)) {
+    return "INVALID_HALL";
+  }
   const [[check]] = await db.execute(checkQuery, [id ?? null, movieId, hallId, id ?? null]);
   if (id && !check.sessionExists) {
     return "NOT_FOUND";
@@ -46,18 +59,11 @@ async function checkSession(db, id, { movieId, hallId, startsAt }) {
   return conflicts.length ? "SESSION_CONFLICT" : null;
 }
 
-export function withScheduleLock(action) {
-  return withConnection(async (db) => {
-    const [[lock]] = await db.execute(lockQuery);
-    if (!lock.acquired) {
-      return { error: "BUSY" };
-    }
-    return action(db);
-  });
-}
-
 export function writeSession(id, data) {
-  return withScheduleLock(async (db) => {
+  return withConnection(async (db) => {
+    if (id !== undefined && !isValidId(id)) {
+      return { error: "NOT_FOUND" };
+    }
     if (!data) {
       const [result] = await db.execute(deleteQuery, [id]);
       return result.affectedRows ? { id } : { error: "NOT_FOUND" };

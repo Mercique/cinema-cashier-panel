@@ -4,7 +4,6 @@ import { ERRORS } from "../constants/index.js";
 function toMovie(row) {
   return {
     id:          String(row.Movie_id),
-    isActive:    row.is_active === 1,
     title:       row.name,
     durationMin: row.duration_min,
     description: row.description,

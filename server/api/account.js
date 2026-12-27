@@ -16,7 +16,7 @@ export async function login(req, res) {
     return res.status(400).json({
       status:  400,
       code:    "REQUIRED_FIELDS",
-      message: "Укажите " + labels.join(" и ") + ".",
+      message: "Укажите " + labels.join(" и "),
       fields,
     });
   }
@@ -26,7 +26,7 @@ export async function login(req, res) {
     return res.status(401).json({
       status:  401,
       code:    "INVALID_CREDENTIALS",
-      message: "Неверный логин или пароль.",
+      message: "Неверный логин или пароль!",
       fields:  ["username", "password"],
     });
   }
